@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A minha biblioteca</title>
+<meta name="claude:search" content="Biblioteca pessoal de notas de livros, em português: cada livro tem resumo, ideia central, pontos-chave e notas de aplicação, explicados com diagramas desenhados à mão em SVG. Abre com uma estante ilustrada onde se escolhe o livro. Parecido com um caderno de leituras ou um resumo de livros de desenvolvimento pessoal, negociação, persuasão, negócios e hábitos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1f1a17,#f2ece6);--mut:light-dark(#5d544e,#b9aea6);
+--line:light-dark(#e6dfd8,#3a302b);--card:light-dark(#f6f2ee,#211a17);
+--wine:light-dark(#4a1622,#2b0c13);--gold:#f2b632;--wood:light-dark(#8a5a36,#5e3b22);
+--g:#26262b;--c:#d9822b;--v:#22668d;--ci:#7b3f98;--ho:#2e7d4f;--ls:#3949ab;--ha:#be185d;--dc:#0f766e;
+--hoT:light-dark(#2a7048,#6cc596);--lsT:light-dark(#3949ab,#9aa8ff);--haT:light-dark(#be185d,#f472b6);--bad:#c4372b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:24px;margin-bottom:8px}
+p{margin:0 0 12px}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--wine);color:#f7efe6}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#e9d9cc;max-width:46ch;font-size:17px}
+.hero svg{width:100%;height:auto;display:block}
+.hero svg a{cursor:pointer}.hero svg a:hover .sp,.hero svg a:focus .sp{transform:translateY(-10px)}
+.sp{transition:transform .2s}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.path li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:14px}
+.path b{color:var(--gold);display:block;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+nav i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.scroll{overflow-x:auto}
+.book{border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-bottom:28px}
+.spine{width:64px;height:150px;border-radius:4px 6px 6px 4px;position:relative;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
+.spine::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:rgba(255,255,255,.18);border-radius:4px 0 0 4px}
+.spine::after{content:"";position:absolute;left:12px;right:12px;top:22px;height:8px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.meta{color:var(--mut);font-size:15px;margin:6px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-right:6px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{background:var(--card);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption,.cap{font-size:14px;color:var(--mut);margin-top:8px}
+figure{margin:0}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:24px 0}
+.pt{border-top:3px solid var(--k);padding:14px 2px 4px}
+.pt h4{margin:0 0 6px;font-size:17px}
+.pt p{margin:0;color:var(--mut);font-size:15.5px}
+.pt .ex{color:var(--ink);margin-top:8px;font-size:15.5px}
+.pt .ex b{color:var(--k)}
+.notes{background:var(--k);color:#fff;border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:20px}
+.notes h3{color:#fff}.notes ul{margin:0;padding-left:20px}.notes li{margin-bottom:8px}
+.warn{border-left:4px solid var(--bad);padding:6px 0 6px 16px;margin:20px 0;max-width:75ch}
+.laws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
+.laws button{aspect-ratio:1;border:0;border-radius:6px;font:700 15px Inter,sans-serif;cursor:pointer;color:#fff;min-height:36px}
+.laws button.n{background:light-dark(#d8d1ca,#4a403a);color:var(--ink)}
+.laws button.u{background:var(--gold);color:#2a1a00}
+.laws button.m{background:var(--bad)}
+.laws button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.laws button.dim{opacity:.22}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filt i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.law{min-height:110px;background:var(--bg);border-radius:10px;padding:14px;margin-top:8px}
+.law b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;display:block;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{background:var(--bg);border-radius:10px;padding:12px;position:relative}
+.steps li b{display:block;color:var(--k);font-size:15px}
+.steps li span{font-size:14px;color:var(--mut)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar div{background:var(--k);color:#fff;border-radius:6px;padding:6px 10px;font-weight:700;white-space:nowrap}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.plan div{background:var(--bg);border-radius:10px;padding:12px;font-size:14.5px}
+.plan b{display:block;color:var(--k)}
+footer{background:var(--wine);color:#e9d9cc}
+nav a[aria-current=page]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.book{border-bottom:0;min-height:70vh}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.pager a:hover,.pager a:focus-visible{background:var(--card)}
+.pager .mid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pager .mid:hover{background:var(--ink);opacity:.85}
+footer h2{color:#fff;margin-bottom:12px}
+footer ol{padding-left:20px;max-width:70ch}
+footer a{color:var(--gold)}
+@media(max-width:820px){.hero .in,.grid2{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.head{grid-template-columns:minmax(0,1fr)}.spine{display:none}.laws{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sp{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero" id="inicio">
+ <div class="in">
+  <div>
+   <h1>A minha biblioteca</h1>
+   <p style="margin-top:14px">As ideias que quero guardar de cada livro: o resumo, os pontos-chave e como os uso no trabalho e no negócio. Toca num livro da estante para abrir as notas.</p>
+   <ul class="path" aria-label="Ordem de leitura">
+    <li><b>Base</b>48 Leis do Poder</li>
+    <li><b>Fase 1</b>Carnegie</li>
+    <li><b>Fase 2</b>Chris Voss</li>
+    <li><b>Fase 3</b>Cialdini</li>
+    <li><b>Negócio</b>Hormozi e Lean Startup</li>
+    <li><b>Rotina</b>Hábitos Atómicos</li>
+    <li><b>A estudar</b>Diário de um CEO</li>
+   </ul>
+  </div>
+  <svg viewBox="0 0 600 400" role="img" aria-label="Estante com oito livros">
+   <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1d2a"/><stop offset="1" stop-color="#3c111b"/></linearGradient>
+    <radialGradient id="glow" cx=".2" cy=".1" r=".9"><stop offset="0" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06a40"/><stop offset="1" stop-color="#6e4426"/></linearGradient>
+   </defs>
+   <rect width="600" height="400" rx="16" fill="url(#wall)"/>
+   <rect width="600" height="400" rx="16" fill="url(#glow)"/>
+   <!-- candeeiro -->
+   <path d="M64 30 L64 60" stroke="#2a0c12" stroke-width="3"/>
+   <path d="M40 60 Q64 46 88 60 L80 82 L48 82 Z" fill="#f2b632"/><path d="M64 52 Q80 54 88 60 L80 82 L64 82 Z" fill="#c98f19"/>
+   <ellipse cx="64" cy="84" rx="16" ry="4" fill="#fff4cf"/>
+   <!-- planta -->
+   <path d="M520 318 L556 318 L550 352 L526 352 Z" fill="#b5532f"/><path d="M538 318 L556 318 L550 352 L538 352 Z" fill="#8f3e21"/>
+   <path d="M538 318 C520 280 500 270 494 250 C516 258 532 280 538 318" fill="#3f8a4a"/>
+   <path d="M538 318 C548 270 572 252 586 246 C582 274 556 296 538 318" fill="#2f6d39"/>
+   <path d="M538 318 C536 280 540 248 548 226 C556 254 548 290 538 318" fill="#4fa05a"/>
+   <!-- prateleira -->
+   <rect x="20" y="352" width="560" height="18" rx="3" fill="url(#pl)"/>
+   <rect x="20" y="352" width="560" height="4" fill="#c08a5c"/>
+   <rect x="30" y="370" width="540" height="10" fill="#2a0c12" opacity=".5"/>
+   <!-- livros -->
+   <g font-family="DM Serif Display, Georgia, serif" font-size="21" fill="#fff" text-anchor="middle">
+    <a href="#leis-do-poder" aria-label="As 48 Leis do Poder"><g class="sp">
+     <rect x="34" y="112" width="52" height="240" rx="4" fill="#26262b"/><rect x="76" y="112" width="10" height="240" fill="#000" opacity=".25"/><rect x="34" y="112" width="5" height="240" fill="#fff" opacity=".18"/>
+     <rect x="43" y="132" width="34" height="3" fill="#f2b632"/><rect x="43" y="140" width="34" height="3" fill="#f2b632"/><rect x="43" y="320" width="34" height="3" fill="#f2b632"/>
+     <text transform="translate(65.0 236.0) rotate(-90)" fill="#f2b632">48 Leis do Poder</text></g></a>
+    <a href="#carnegie" aria-label="Como Fazer Amigos e Influenciar Pessoas"><g class="sp">
+     <rect x="90" y="140" width="52" height="212" rx="4" fill="#d9822b"/><rect x="132" y="140" width="10" height="212" fill="#000" opacity=".25"/><rect x="90" y="140" width="5" height="212" fill="#fff" opacity=".18"/>
+     <circle cx="116.0" cy="168" r="9" fill="none" stroke="#fff" stroke-width="3"/>
+     <text transform="translate(121.0 268.0) rotate(-90)">Fazer Amigos</text></g></a>
+    <a href="#voss" aria-label="Never Split the Difference"><g class="sp">
+     <rect x="146" y="124" width="52" height="228" rx="4" fill="#22668d"/><rect x="188" y="124" width="10" height="228" fill="#000" opacity=".25"/><rect x="146" y="124" width="5" height="228" fill="#fff" opacity=".18"/>
+     <path d="M158 148 h26 M158 158 h18" stroke="#fff" stroke-width="3"/>
+     <text transform="translate(177.0 260.0) rotate(-90)">Never Split</text></g></a>
+    <a href="#cialdini" aria-label="Influence"><g class="sp">
+     <rect x="202" y="150" width="52" height="202" rx="4" fill="#7b3f98"/><rect x="244" y="150" width="10" height="202" fill="#000" opacity=".25"/><rect x="202" y="150" width="5" height="202" fill="#fff" opacity=".18"/>
+     <polygon points="228.0,166 237.0,172 237.0,183 228.0,189 219.0,183 219.0,172" fill="none" stroke="#fff" stroke-width="3"/>
+     <text transform="translate(233.0 273.0) rotate(-90)">Influence</text></g></a>
+    <a href="#hormozi" aria-label="$100M Offers"><g class="sp">
+     <rect x="258" y="132" width="52" height="220" rx="4" fill="#2e7d4f"/><rect x="300" y="132" width="10" height="220" fill="#000" opacity=".25"/><rect x="258" y="132" width="5" height="220" fill="#fff" opacity=".18"/>
+     <circle cx="284.0" cy="160" r="10" fill="none" stroke="#f2b632" stroke-width="3"/><path d="M284.0 153 v14" stroke="#f2b632" stroke-width="3"/>
+     <text transform="translate(289.0 264.0) rotate(-90)">$100M Offers</text></g></a>
+    <a href="#lean-startup" aria-label="The Lean Startup"><g class="sp">
+     <rect x="314" y="146" width="52" height="206" rx="4" fill="#3949ab"/><rect x="356" y="146" width="10" height="206" fill="#000" opacity=".25"/><rect x="314" y="146" width="5" height="206" fill="#fff" opacity=".18"/>
+     <circle cx="340.0" cy="172" r="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="43 14"/>
+     <text transform="translate(345.0 271.0) rotate(-90)">Lean Startup</text></g></a>
+    <a href="#habitos-atomicos" aria-label="Hábitos Atómicos"><g class="sp">
+     <rect x="370" y="118" width="52" height="234" rx="4" fill="#be185d"/><rect x="412" y="118" width="10" height="234" fill="#000" opacity=".25"/><rect x="370" y="118" width="5" height="234" fill="#fff" opacity=".18"/>
+     <rect x="384" y="148" width="6" height="8" fill="#fff"/><rect x="393" y="142" width="6" height="14" fill="#fff"/><rect x="402" y="134" width="6" height="22" fill="#fff"/>
+     <text transform="translate(401.0 257.0) rotate(-90)">Hábitos Atómicos</text></g></a>
+    <a href="#diario-ceo" aria-label="Diário de um CEO"><g class="sp">
+     <rect x="426" y="128" width="52" height="224" rx="4" fill="#0f766e"/><rect x="468" y="128" width="10" height="224" fill="#000" opacity=".25"/><rect x="426" y="128" width="5" height="224" fill="#fff" opacity=".18"/>
+     <rect x="441" y="144" width="9" height="9" fill="#fff"/><rect x="454" y="144" width="9" height="9" fill="#fff" opacity=".6"/><rect x="441" y="157" width="9" height="9" fill="#fff" opacity=".6"/><rect x="454" y="157" width="9" height="9" fill="#fff"/>
+     <text transform="translate(457.0 262.0) rotate(-90)">Diário de um CEO</text></g></a>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Livros"><div class="scroll">
+ <a href="#inicio">Estante</a>
+ <a href="#leis-do-poder"><i style="background:var(--g)"></i>48 Leis do Poder</a>
+ <a href="#carnegie"><i style="background:var(--c)"></i>Fazer Amigos</a>
+ <a href="#voss"><i style="background:var(--v)"></i>Never Split the Difference</a>
+ <a href="#cialdini"><i style="background:var(--ci)"></i>Influence</a>
+ <a href="#hormozi"><i style="background:var(--ho)"></i>$100M Offers</a>
+ <a href="#lean-startup"><i style="background:var(--ls)"></i>The Lean Startup</a>
+ <a href="#habitos-atomicos"><i style="background:var(--ha)"></i>Hábitos Atómicos</a>
+ <a href="#diario-ceo"><i style="background:var(--dc)"></i>Diário de um CEO</a>
+</div></nav>
+
+<main id="livros"></main>
+
+<footer class="band" id="acrescentar">
+ <div class="in">
+  <h2>Como a biblioteca cresce</h2>
+  <ol>
+   <li>Abre um tema novo no projeto Aprender para o livro que começares (como fizeste com estes).</li>
+   <li>Quando quiseres guardar o que lá falámos, pede: "acrescenta este livro à biblioteca" ou "muda as notas do Voss".</li>
+   <li>O link desta página fica sempre o mesmo, por isso podes guardá-lo no ecrã inicial do telemóvel.</li>
+  </ol>
+  <p>Ligado ao teu <a href="https://claude.ai/artifact/4peedvDXVekUog7RQJqhYG">plano de crescimento: influência e presença profissional</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const laws=[
+["Nunca ofusques o teu superior","Faz quem está acima de ti sentir-se brilhante, não ameaçado.","u","Se resolves um problema que o chefe não conseguiu, conta-lhe primeiro em privado e deixa-o levar a notícia."],
+["Não confies demasiado nos amigos; usa os inimigos","Os amigos acomodam-se e invejam; um ex-inimigo tem mais a provar.","n"],
+["Esconde as tuas intenções","Usa pistas falsas para que ninguém se prepare contra ti.","m"],
+["Diz sempre menos do que o necessário","Quem fala pouco parece mais poderoso e comete menos erros.","u","Antes de cada reunião, escreve as 3 frases que queres que fiquem. Diz essas e cala-te."],
+["Protege a reputação com a tua vida","É a base de todo o poder.","u","Num mercado pequeno de PMEs toda a gente se conhece. Promete menos, entrega mais."],
+["Atrai a atenção a todo o custo","Quem não é visto não existe.","u","Casos práticos no LinkedIn, vídeos curtos do robô ou da app a funcionar."],
+["Põe os outros a trabalhar, mas fica com o crédito","","m"],
+["Faz os outros virem até ti","Quem obriga o outro a vir ao seu terreno controla o jogo.","n"],
+["Ganha pelas ações, nunca pela discussão","Demonstra, não argumentes.","u","Uma demo de 5 minutos com os dados do cliente vale mais que uma hora de apresentação."],
+["Evita os infelizes e os azarados","O negativismo e a má sorte \"pegam-se\".","n"],
+["Mantém as pessoas dependentes de ti","Quanto mais precisam de ti, mais seguro estás.","u","Faca de dois gumes: depender de ti pelo valor contínuo é bom; prender o cliente com dados fechados destrói a reputação."],
+["Usa a honestidade e a generosidade seletivas","Para desarmar a vítima.","m"],
+["Apela ao interesse próprio, nunca à gratidão","As pessoas ajudam quando ganham alguma coisa com isso.","u","Não vendas \"AI\". Vende \"menos 10 horas por semana de lançamentos no PHC\"."],
+["Faz-te de amigo, trabalha como espião","Recolhe informação em conversa casual.","m"],
+["Esmaga o inimigo por completo","Um inimigo meio vencido recupera e vinga-se.","n"],
+["Usa a ausência para aumentar o respeito","O que é escasso vale mais.","u","Define horas para responder ao que não é urgente. No negócio, não aceites todos os clientes."],
+["Sê imprevisível","Quem não é previsível mantém os outros na defensiva.","n"],
+["Não te isoles numa fortaleza","O isolamento corta-te a informação e torna-te vulnerável.","n"],
+["Sabe com quem estás a lidar","Ofender a pessoa errada pode sair muito caro.","u","Em cada projeto: quem decide, quem influencia, quem pode bloquear, o que teme cada um."],
+["Não te comprometas com ninguém","Mantém a independência e deixa os outros disputarem-te.","n"],
+["Faz-te de parvo para apanhar um parvo","Parecer menos esperto baixa a guarda dos outros.","m"],
+["Usa a tática da rendição","Recuar quando estás fraco dá-te tempo para recuperar.","n"],
+["Concentra as tuas forças","Profundidade num ponto vale mais que dispersão.","n"],
+["Sê o cortesão perfeito","Diplomacia, elegância, saber elogiar sem bajular.","n"],
+["Recria-te","Define tu a tua imagem; não deixes que os outros a definam.","n"],
+["Mantém as mãos limpas","Usa bodes expiatórios e intermediários para o trabalho sujo.","m"],
+["Explora a necessidade de acreditar","Criar seguidores, uma espécie de culto.","m"],
+["Age com ousadia","A hesitação nota-se; a audácia corrige os próprios erros.","n"],
+["Planeia até ao fim","Pensa no desfecho antes de dar o primeiro passo.","u","Antes de vender uma app: como a suportas daqui a 2 anos? Atualizações do PHC, custos de API, saída do cliente."],
+["Faz parecer que tudo é fácil","Esconde o esforço, e o resultado parece talento.","n"],
+["Controla as opções","Dá escolhas em que ganhas sempre.","u","Três propostas: básica, recomendada e completa. A conversa passa de \"compro?\" para \"qual compro?\"."],
+["Joga com as fantasias das pessoas","Vende sonhos, não a dura realidade.","n"],
+["Descobre o ponto fraco de cada um","No livro, para o explorar.","m","Versão saudável: descobrir a dor real do cliente. O que o tira do sério todas as semanas?"],
+["Sê rei à tua maneira","Comporta-te como quem merece ser bem tratado.","u","Cobra como especialista. Robótica + integração com hardware real é raro."],
+["Domina o timing","Paciência para esperar, rapidez quando é a hora.","u","Começa com 2 ou 3 clientes de confiança, afina, e só depois escala."],
+["Despreza o que não podes ter","Ignorar é a melhor vingança.","n"],
+["Cria espetáculos marcantes","Imagens e símbolos impressionam mais que palavras.","n"],
+["Pensa como quiseres, comporta-te como os outros","Não exibas ideias que chocam.","n"],
+["Agita as águas para apanhar peixe","Irrita o adversário: quem perde a calma perde o controlo.","m","Usa-a ao contrário: quando te picam, pergunta \"o que te preocupa mais aqui?\" e fica sereno."],
+["Despreza o almoço grátis","O que é grátis traz obrigações. Paga o justo.","u","Pilotos gratuitos sem fim são uma armadilha. Piloto curto, objetivo claro, passagem para pago combinada."],
+["Não calces os sapatos de um grande homem","Cria o teu próprio caminho.","n"],
+["Ataca o pastor e as ovelhas dispersam","Os problemas num grupo costumam vir de uma pessoa.","n"],
+["Conquista corações e mentes","A coação cria resistência, a sedução cria lealdade.","n"],
+["Usa o efeito espelho","Imitar o outro desarma-o, ou irrita-o.","n"],
+["Prega a mudança, não reformes tudo de uma vez","As pessoas resistem a mudanças bruscas.","u","Automatiza uma tarefa chata, ganha confiança, e deixa as pessoas pedirem a seguinte."],
+["Nunca pareças demasiado perfeito","A perfeição gera inveja.","n"],
+["Não vás além do alvo","Na vitória, sabe quando parar.","n"],
+["Assume a ausência de forma","Sê adaptável como a água. O que é rígido parte-se.","u","O mercado de AI muda a cada 6 meses. Vende o resultado, não a ferramenta."]
+];
+
+const pt=(h,p,ex)=>`<div class="pt"><h4>${h}</h4><p>${p}</p>${ex?`<p class="ex"><b>No meu caso:</b> ${ex}</p>`:''}</div>`;
+
+const greeneTemas=`<svg viewBox="0 0 420 300" role="img" aria-label="Os quatro temas do livro à volta do poder">
+ <circle cx="210" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>
+ <circle cx="210" cy="150" r="54" fill="#26262b"/><circle cx="210" cy="150" r="54" fill="none" stroke="#f2b632" stroke-width="3"/>
+ <text x="210" y="157" text-anchor="middle" font-family="DM Serif Display,serif" font-size="24" fill="#f2b632">Poder</text>
+ ${[["Controla a imagem",210,34],["Controla as emoções",360,150],["Lê as pessoas",210,268],["Pensa a longo prazo",60,150]].map(([t,x,y])=>`<g><rect x="${x-74}" y="${y-18}" width="148" height="36" rx="18" fill="var(--bg)" stroke="#26262b" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
+ <path d="M210 96 V54 M264 150 H286 M210 204 V250 M156 150 H134" stroke="#f2b632" stroke-width="3"/>
+</svg>`;
+
+const carnegieCiclo=`<svg viewBox="0 0 420 320" role="img" aria-label="Ciclo: apreço, sentir-se importante, confiança, negócio">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9822b"/></marker></defs>
+ <path d="M150 70 A120 120 0 0 1 300 92" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
+ <path d="M340 140 A120 120 0 0 1 300 240" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
+ <path d="M262 272 A120 120 0 0 1 112 250" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
+ <path d="M78 196 A120 120 0 0 1 104 94" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
+ ${[["Ouves e dás","apreço sincero",110,66],["O outro sente-se","importante",318,112],["Nasce a","confiança",290,262],["Fechas","negócios",92,224]].map(([a,b,x,y])=>`<g><circle cx="${x}" cy="${y}" r="46" fill="#d9822b"/><circle cx="${x-8}" cy="${y-8}" r="38" fill="#fff" opacity=".12"/><text x="${x}" y="${y-2}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">${a}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-family="DM Serif Display,serif" font-size="17" fill="#fff">${b}</text></g>`).join('')}
+ <text x="205" y="160" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="var(--ink)">Sentimento</text>
+ <text x="205" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">pesa mais que a lógica</text>
+</svg>`;
+
+const vossFluxo=`<svg viewBox="0 0 420 210" role="img" aria-label="A conversa de negociação: o outro fala muito, tu falas pouco">
+ <rect x="10" y="20" width="250" height="70" rx="16" fill="var(--bg)" stroke="#22668d" stroke-width="2"/>
+ <path d="M60 90 L48 112 L86 90" fill="var(--bg)" stroke="#22668d" stroke-width="2"/><rect x="50" y="86" width="40" height="6" fill="var(--bg)"/>
+ <text x="26" y="50" font-family="Inter,sans-serif" font-size="14" fill="var(--ink)">Cliente: "A célula tem de estar</text>
+ <text x="26" y="72" font-family="Inter,sans-serif" font-size="14" fill="var(--ink)">pronta em março."</text>
+ <rect x="250" y="112" width="160" height="50" rx="16" fill="#22668d"/>
+ <path d="M370 162 L388 184 L352 162" fill="#22668d"/>
+ <text x="330" y="144" text-anchor="middle" font-family="DM Serif Display,serif" font-size="22" fill="#fff">"Em março?"</text>
+ <text x="10" y="150" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#22668d">Espelhar</text>
+ <text x="10" y="170" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">repete 1 a 3 palavras</text>
+ <text x="10" y="188" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">e ele explica o porquê</text>
+</svg>`;
+
+const ciaPrinc=["Reciprocidade","Compromisso","Prova social","Simpatia","Autoridade","Escassez","Unidade"];
+const ciaRoda=`<svg viewBox="0 0 420 340" role="img" aria-label="Os sete princípios da persuasão à volta do sim">
+ ${(()=>{const cx=210,cy=170,R=128;const P=ciaPrinc.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return[cx+R*Math.cos(a),cy+R*Math.sin(a),t]});
+ return `<polygon points="${P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="#7b3f98" opacity=".12" stroke="#7b3f98" stroke-width="2"/>`+
+ P.map(([x,y])=>`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#7b3f98" stroke-width="1.5" opacity=".5"/>`).join('')+
+ P.map(([x,y,t],i)=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="#7b3f98"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">${i+1}</text><text x="${x.toFixed(1)}" y="${(y<cy-10?y-24:y+36).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')})()}
+ <circle cx="210" cy="170" r="40" fill="#7b3f98"/><text x="210" y="179" text-anchor="middle" font-family="DM Serif Display,serif" font-size="28" fill="#fff">Sim</text>
+</svg>`;
+
+const hoBox=(a,b,x,y,up)=>`<g><rect x="${x}" y="${y}" width="118" height="78" rx="12" fill="var(--bg)" stroke="#2e7d4f" stroke-width="2"/><text x="${x+59}" y="${y+26}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x+59}" y="${y+44}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${b}</text><text x="${x+59}" y="${y+66}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="${up?'var(--hoT)':'var(--bad)'}">${up?'▲ aumentar':'▼ reduzir'}</text></g>`;
+const hoValor=`<svg viewBox="0 0 420 232" role="img" aria-label="A equação do valor: resultado sonhado vezes certeza de que resulta, a dividir por tempo vezes esforço">
+ <text x="12" y="136" font-family="DM Serif Display,serif" font-size="34" fill="var(--ink)">Valor</text>
+ <text x="104" y="136" font-family="DM Serif Display,serif" font-size="34" fill="var(--ink)">=</text>
+ ${hoBox("Resultado","sonhado",142,20,1)}${hoBox("Certeza de","que resulta",292,20,1)}
+ <rect x="138" y="122" width="276" height="4" rx="2" fill="var(--ink)"/>
+ ${hoBox("Tempo até","ao resultado",142,140,0)}${hoBox("Esforço e","sacrifício",292,140,0)}
+ <text x="276" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" fill="var(--mut)">×</text>
+ <text x="276" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" fill="var(--mut)">×</text>
+</svg>`;
+
+const lsCiclo=`<svg viewBox="0 0 420 330" role="img" aria-label="O ciclo construir, medir, aprender">
+ <defs><marker id="ahls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--lsT)"/></marker></defs>
+ <path d="M258 88 Q330 120 338 196" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
+ <path d="M290 272 Q210 312 134 272" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
+ <path d="M80 198 Q90 120 158 84" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
+ ${[["Construir",210,70],["Medir",336,250],["Aprender",84,250]].map(([t,x,y])=>`<g><circle cx="${x}" cy="${y}" r="50" fill="#3949ab"/><circle cx="${x-8}" cy="${y-8}" r="40" fill="#fff" opacity=".1"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#fff">${t}</text></g>`).join('')}
+ <g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="var(--ink)"><text x="346" y="132">Produto</text><text x="210" y="320" text-anchor="middle">Dados</text><text x="74" y="132" text-anchor="end">Ideias</text></g>
+ <text x="210" y="178" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="var(--ink)">Quanto mais curto,</text>
+ <text x="210" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">mais depressa aprendes</text>
+</svg>`;
+
+const haCurva=(()=>{const X=d=>40+d/365*360,Y=v=>240-v/38*205;let up='',dn='';
+ for(let d=0;d<=365;d+=5){up+=(d?'L':'M')+X(d).toFixed(1)+' '+Y(1.01**d).toFixed(1);dn+=(d?'L':'M')+X(d).toFixed(1)+' '+Y(.99**d).toFixed(1)}
+ return `<svg viewBox="0 0 420 270" role="img" aria-label="Curva: 1% melhor por dia dá 37 vezes melhor num ano; 1% pior por dia dá quase zero">
+ <path d="M40 22 V240 H404" fill="none" stroke="var(--line)" stroke-width="2"/>
+ <path d="M${X(0)} ${Y(1).toFixed(1)} L${X(365)} ${Y(37.78).toFixed(1)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+ <text transform="translate(146 166) rotate(-28.9)" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">o que esperas</text>
+ <path d="${dn}" fill="none" stroke="var(--bad)" stroke-width="3"/>
+ <path d="${up}" fill="none" stroke="var(--haT)" stroke-width="4" stroke-linecap="round"/>
+ <g font-family="Inter,sans-serif" font-size="13.5" font-weight="700">
+  <text x="390" y="24" text-anchor="end" fill="var(--haT)">+1% por dia: 37×</text>
+  <text x="396" y="230" text-anchor="end" fill="var(--bad)">−1% por dia: quase zero</text>
+ </g>
+ <g font-family="Inter,sans-serif" font-size="12" fill="var(--mut)"><text x="40" y="258">dia 1</text><text x="404" y="258" text-anchor="end">1 ano</text></g>
+</svg>`})();
+
+const dcTemplo=`<svg viewBox="0 0 420 270" role="img" aria-label="Os quatro pilares do livro: o eu, a história, a filosofia e a equipa">
+ <polygon points="30,84 210,20 390,84" fill="#0f766e"/>
+ <text x="210" y="72" text-anchor="middle" font-family="DM Serif Display,serif" font-size="22" fill="#fff">33 leis</text>
+ <rect x="40" y="84" width="340" height="16" fill="#0b5a54"/>
+ ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<g><rect x="${x-26}" y="104" width="52" height="116" fill="var(--bg)" stroke="#0f766e" stroke-width="2"/><text transform="translate(${x+6} 162) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
+ <rect x="30" y="224" width="360" height="22" fill="#0f766e"/>
+ ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<text x="${x}" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">leis ${n}</text>`).join('')}
+ <rect x="18" y="246" width="384" height="14" fill="#0b5a54"/>
+</svg>`;
+
+const books=[
+{id:"leis-do-poder",k:"var(--g)",t:"As 48 Leis do Poder",a:"Robert Greene",f:"Base",
+ lead:"Um manual de como o poder funciona de facto, não como devia funcionar. O Greene junta histórias de cortes, generais e vigaristas e tira delas 48 regras. Algumas são observações lúcidas sobre pessoas; outras são manipulação pura.",
+ fig:greeneTemas,cap:"As 48 leis repetem quatro temas. Se só te lembrares disto, já tens o livro.",
+ extra:`<h3 style="margin-top:36px">As 48 leis num relance</h3>
+ <p class="cap" style="margin-bottom:10px">Toca num número para ler a lei. As cores dizem o que fazer com ela.</p>
+ <div class="filt" role="group" aria-label="Filtrar leis">
+  <button id="f-all" data-f="all" aria-pressed="true">Todas</button>
+  <button id="f-u" data-f="u" aria-pressed="false"><i style="background:var(--gold)"></i>Úteis para o negócio</button>
+  <button id="f-n" data-f="n" aria-pressed="false"><i style="background:light-dark(#d8d1ca,#4a403a)"></i>Neutras</button>
+  <button id="f-m" data-f="m" aria-pressed="false"><i style="background:var(--bad)"></i>Manipulação, evitar</button>
+ </div>
+ <div class="grid2" style="margin-top:14px">
+  <div class="laws" id="laws"></div>
+  <div class="fig"><div class="law" id="law" aria-live="polite"></div></div>
+ </div>`,
+ pts:[
+  ["Vender: fala do ganho dele (Lei 13)","O dono de uma PME não compra porque és simpático nem porque \"a AI é o futuro\".","Fala sempre em horas poupadas e erros de faturação evitados."],
+  ["Mostra, não discutas (Lei 9)","Não convences um empresário cético com argumentos sobre LLMs.","Um protótipo com os dados dele vale mais que dez reuniões."],
+  ["Reputação é tudo (Lei 5)","Um projeto mal entregue espalha-se mais depressa que dez bem feitos.","Escolhe uma coisa pela qual queres ser conhecido e nunca falhes nela durante 3 meses."],
+  ["Posiciona-te como especialista (Lei 34)","Se te apresentas como o barato, és tratado como barato.","O teu fundo em robótica e hardware real é raro: usa-o."],
+  ["Muda aos poucos (Lei 45)","Se mudas o processo todo de uma vez, a equipa rejeita.","Automatiza uma tarefa chata, ganha confiança, depois a seguinte."],
+  ["Dá opções (Lei 31)","Nunca um \"sim ou não\".","Orçamentos sempre com 3 propostas: a maioria escolhe a do meio."]
+ ],
+ notes:["O poder que vale a pena treinar é <b>influência</b>: as pessoas quererem ouvir-te e confiarem em ti. Manipulação resulta depressa e acaba mal num meio pequeno.","No fim de cada capítulo há uma secção \"Inversão\" em que o Greene explica quando a lei não funciona. Muitas vezes é a parte mais sensata.","Um minuto por dia: escreve uma situação em que usaste a lei da semana e o que aconteceu. O que muda as coisas é a repetição."],
+ plan:[["Semanas 1–2","Falar menos e responder ao interesse do outro"],["Semanas 3–4","Mostrar em vez de discutir e manter a calma"],["Semanas 5–6","Ler as pessoas e dar opções num projeto real"],["Semanas 7–8","Reputação e escassez: proteger o teu tempo"]],
+ warn:"O ponto cego do livro: trata quase tudo como um jogo em que um ganha e o outro perde. Uma relação de mensalidade com um cliente é o contrário, por isso as leis 3, 7, 12, 14, 21, 26, 27 e 39 ficam de fora."},
+
+{id:"carnegie",k:"var(--c)",t:"Como Fazer Amigos e Influenciar Pessoas",a:"Dale Carnegie",f:"Fase 1",
+ lead:"O lado oposto das 48 Leis: como conquistar pessoas de forma genuína, sem jogos. As pessoas não se movem pela lógica, movem-se pelo que sentem em relação a ti. Quem faz os outros sentirem-se importantes e ouvidos ganha confiança, e é com confiança que se fecham negócios.",
+ fig:carnegieCiclo,cap:"O ciclo do Carnegie: cada volta torna a seguinte mais fácil.",
+ pts:[
+  ["Não critiques, não condenes, não te queixes","A crítica faz a pessoa defender-se e esconder o próximo erro.","O operador deixa o robô em alarme. Em vez de lhe dar na cabeça: \"o que aconteceu, para eu perceber?\""],
+  ["Dá apreço sincero","Reconhecer o que o outro fez bem, a sério, não bajulação.","Elogia o eletricista do cliente pelo handshake do PLC, à frente do chefe dele."],
+  ["Fala do que o outro quer","Ninguém quer saber do que tu queres.","Não vendas \"app com AI e PHC\". Vende \"menos 2 horas por dia a introduzir encomendas\"."],
+  ["Interessa-te pelas pessoas e lembra-te dos nomes","O nome de uma pessoa é, para ela, a palavra mais importante.","O responsável de produção que se sente lembrado é quem te recomenda."],
+  ["Ouve mais do que falas","Quem fala mais numa boa conversa é o outro.","No levantamento de requisitos o cliente diz-te exatamente o que comprar, se o deixares."],
+  ["Evita discussões; admite depressa quando erras","Ganhar uma discussão a um cliente é perder o cliente.","\"Tem razão, falhei nisto, vou resolver\" desarma qualquer um."],
+  ["Faz a pessoa sentir que a ideia é dela","As pessoas defendem o que ajudaram a criar.","Faz perguntas sobre o layout da célula até o cliente lá chegar. Depois ele defende-o na empresa."]
+ ],
+ notes:["Alimenta dois pilares do plano: <b>comunicação</b> e <b>ler pessoas</b>.","É a base para a Fase 2 (Voss, negociação) e a Fase 3 (Cialdini, persuasão).","Treino sugerido: um princípio por semana, aplicado na Roboplan e com clientes, e no fim da semana ver o que correu bem ou mal."]},
+
+{id:"voss",k:"var(--v)",t:"Never Split the Difference",a:"Chris Voss",f:"Fase 2",
+ lead:"Escrito por um antigo negociador de reféns do FBI. As pessoas decidem pela emoção, por isso negociar bem é sobretudo ouvir e fazer o outro sentir-se compreendido, e não argumentar melhor. E \"dividir a diferença\" (cada um cede metade) quase sempre deixa os dois a perder.",
+ fig:vossFluxo,cap:"A ferramenta mais simples do livro: repetir as últimas palavras do outro, em tom de pergunta. Muitas vezes descobres que a data real é outra.",
+ extra:`<h3 style="margin-top:36px">A caixa de ferramentas, pela ordem de uma conversa</h3>
+ <ol class="steps" style="--k:var(--v)">
+  <li><b>Espelhar</b><span>Repetir 1 a 3 palavras do outro.</span></li>
+  <li><b>Rotular</b><span>"Parece que já tiveste más experiências com integradores."</span></li>
+  <li><b>Perguntas calibradas</b><span>"Como é que eu explico isto ao cliente final?"</span></li>
+  <li><b>Procurar o "não"</b><span>"É má ideia testarmos numa só linha primeiro?"</span></li>
+  <li><b>"Isso mesmo"</b><span>Resume tão bem a posição dele que ele o diz.</span></li>
+  <li><b>Ackerman</b><span>Para fechar preços.</span></li>
+ </ol>
+ <div class="grid2" style="margin-top:28px">
+  <div><h3>O método Ackerman</h3><p>Para quando compras (a um fornecedor, por exemplo). Defines o teu preço-alvo e sobes em passos cada vez mais pequenos. Os passos a encolher dizem ao outro que estás a chegar ao limite. A última oferta é um número \"quebrado\" (ex.: 9 870 €, não 10 000 €), que parece calculado ao cêntimo.</p><p class="cap">Quando és tu a vender mensalidades, o outro lado do mesmo livro serve: ancorar alto e não ceder à pressa.</p></div>
+  <div class="fig" style="--k:var(--v)"><div class="bars">
+   <div class="bar"><span>1.ª oferta</span><div style="width:65%">65%</div></div>
+   <div class="bar"><span>2.ª oferta</span><div style="width:85%">85%</div></div>
+   <div class="bar"><span>3.ª oferta</span><div style="width:95%">95%</div></div>
+   <div class="bar"><span>Final</span><div style="width:100%">100% do alvo</div></div>
+  </div><p class="cap">Percentagem do teu preço-alvo em cada oferta.</p></div>
+ </div>`,
+ pts:[
+  ["Espelhar","Repetir as últimas palavras faz o outro continuar a falar e explicar.","\"Em março?\" e o cliente conta-te porque é março."],
+  ["Rotular emoções","Dar nome ao que o outro sente baixa a defesa.","\"Parece que já tiveste más experiências com quem atrasou.\""],
+  ["Perguntas \"Como…?\" e \"O que…?\"","Em vez de dizeres não, pões o outro a resolver o teu problema.","Fornecedor pede mais 3 semanas: \"Como é que eu explico isto ao cliente final?\""],
+  ["O \"não\" dá segurança","Um \"sim\" forçado não vale nada; um \"não\" deixa o outro à vontade.","\"Seria má ideia começarmos com um piloto pequeno?\""],
+  ["\"Isso mesmo\"","O objetivo é ouvir \"isso mesmo\", não \"tens razão\".","Resume o problema do cliente melhor do que ele o disse."]
+ ],
+ notes:["Onde usar já: prazos e extras fora do âmbito com clientes, conversa com a chefia (aumento, responsabilidades, recursos) e fornecedores (prazos, preços).","É a ponte entre o Carnegie (criar relação) e o Cialdini (persuasão).","Treino: simulações em que o Claude faz de cliente ou chefe, ou preparar uma negociação real que tenhas pela frente."]},
+
+{id:"cialdini",k:"var(--ci)",t:"Influence",a:"Robert Cialdini",f:"Fase 3",
+ lead:"Os atalhos mentais que nos fazem dizer \"sim\" quase sem pensar. Cialdini identifica sete princípios que funcionam em quase todas as culturas. Servem para persuadir de forma honesta e para reconhecer quando alguém os usa contigo.",
+ fig:ciaRoda,cap:"Os sete princípios. Quantos mais forem verdade ao mesmo tempo, mais fácil é o sim.",
+ pts:[
+  ["1. Reciprocidade","Sentimos que temos de devolver o que recebemos.","Um diagnóstico gratuito de 30 minutos (\"onde a AI vos poupava horas no PHC\") abre a porta à proposta."],
+  ["2. Compromisso e coerência","Quem dá um pequeno sim quer manter-se coerente.","Começar com um piloto pequeno (uma app que lê encomendas do PHC) antes do projeto grande."],
+  ["3. Prova social","Na dúvida fazemos o que outros parecidos connosco fazem.","\"Uma serralharia aqui da zona já usa isto\" convence mais que qualquer argumento técnico."],
+  ["4. Simpatia","Dizemos sim a quem gostamos e a quem se parece connosco.","Falas a língua do chão de fábrica. Um dono de PME confia mais em ti que num consultor de fato."],
+  ["5. Autoridade","Seguimos quem mostra competência credível.","Casos reais, demos com hardware real e um LinkedIn com conteúdo técnico."],
+  ["6. Escassez","Valorizamos o que é raro ou o que podemos perder.","\"Este ano só pego em 3 clientes piloto\", se for verdade. E mostrar o que perdem por não agir."],
+  ["7. Unidade","Confiamos em quem é \"dos nossos\".","\"Sou da indústria, não sou de software.\" Associações empresariais e o setor metalomecânico."]
+ ],
+ notes:["Três maneiras de estudar: um princípio por semana com um exercício; montar o pitch ético para PMEs com os 7; ou aprender a defender-te quando fornecedores e chefias os usam contigo.","Encaixa no pilar <b>competência visível</b> do plano (autoridade) e fecha o percurso Carnegie → Voss → Cialdini."],
+ warn:"A regra ética do Cialdini: usa só princípios que já são verdade. Prova social real, escassez real, autoridade real. Inventá-los resulta uma vez e depois destrói a confiança."},
+
+{id:"hormozi",k:"var(--ho)",t:"$100M Offers",a:"Alex Hormozi",f:"Negócio",
+ lead:"Como criar uma oferta tão boa que o cliente se sente parvo a dizer que não. Para o Hormozi, a maioria dos negócios não tem um problema de marketing, tem um problema de oferta: vende o mesmo que todos, compete no preço e trabalha muito para ganhar pouco. A saída é aumentar o valor, não baixar o preço.",
+ fig:hoValor,cap:"A equação do valor. Para valer mais, sobe o que está em cima e baixa o que está em baixo. Repara que o preço não entra na equação.",
+ extra:`<h3 style="margin-top:36px">Como montar a oferta, em 5 passos</h3>
+ <ol class="steps">
+  <li><b>1. Resultado sonhado</b><span>O que o cliente quer mesmo? Não é "uma app", é fechar o mês sem horas extra.</span></li>
+  <li><b>2. Lista de problemas</b><span>Tudo o que o impede: tempo, medo de mudar, dados presos no PHC, a equipa não usar.</span></li>
+  <li><b>3. Soluções</b><span>Cada problema vira uma solução: "ligamos nós ao PHC", "1 hora de formação à equipa".</span></li>
+  <li><b>4. Cortar e juntar</b><span>Corta o que te custa muito e vale pouco. Junta o que vale muito e te custa pouco.</span></li>
+  <li><b>5. Embrulhar</b><span>Um nome que diz o resultado, garantia, bónus e um limite real de vagas.</span></li>
+ </ol>`,
+ pts:[
+  ["Escolhe um mercado com fome","Mais vale uma oferta razoável num mercado com dor do que uma oferta ótima num mercado que não quer saber. Procura: dor forte, dinheiro para pagar, fácil de encontrar, a crescer.","PMEs industriais com PHC encaixam: dor real (papel e Excel), têm dinheiro, e encontram-se todas nas mesmas associações e feiras."],
+  ["Nicho primeiro","\"Apps com AI para empresas\" não diz nada a ninguém. Uma oferta estreita parece feita à medida.","\"Encomendas do PHC sem digitar, para serralharias.\" Começa num setor que conheces do chão de fábrica e alarga depois."],
+  ["Cobra caro, de propósito","Preço alto paga melhor serviço, traz clientes mais empenhados e dá margem para melhorar. O barato atrai os clientes mais difíceis.","Calcula a mensalidade pelo valor (horas poupadas × custo por hora), não pelo custo da API."],
+  ["Corta no tempo e no esforço","Muitas vezes o que mais vende não é prometer mais, é o cliente ter o resultado mais depressa e com menos trabalho.","\"Em 2 semanas está a funcionar, e vocês não mexem em nada no PHC.\""],
+  ["Garantias tiram o medo","O cliente tem medo de pagar e não resultar. A garantia passa esse risco para ti, e quem confia no que entrega pode fazê-lo.","Garantia condicional: \"se no 1.º mês não poupar 10 horas, o 2.º mês é por nossa conta\"."],
+  ["Escassez, urgência, bónus e nome","Vagas limitadas, prazo, bónus que resolvem o problema seguinte e um nome que diz o resultado.","\"Piloto Encomendas sem Papel: 3 vagas este trimestre.\""]
+ ],
+ notes:["É o livro mais direto para o teu objetivo: uma mensalidade de app com AI só se vende se a oferta for clara e o valor óbvio para o dono da PME.","Exercício: escreve a equação do valor da tua primeira app (resultado, certeza, tempo, esforço) e mostra-a a um empresário que conheças.","Liga-se ao Cialdini (escassez e garantias têm de ser verdadeiras) e à Lei 31 do Greene (3 opções de oferta)."],
+ warn:"O estilo do Hormozi é agressivo e pensado para o mercado americano. Em Portugal, com PMEs que se conhecem todas, promete só o que consegues medir e cumprir."},
+
+{id:"lean-startup",k:"var(--ls)",t:"The Lean Startup",a:"Eric Ries",f:"Negócio",
+ lead:"Como criar um produto novo sem gastar meses a construir uma coisa que ninguém quer. O Eric Ries trata cada ideia como uma hipótese: constróis a versão mais pequena possível, medes o que os clientes fazem (e não o que dizem) e aprendes. Depois decides se continuas ou se mudas de rumo.",
+ fig:lsCiclo,cap:"Construir, medir, aprender. O que conta é a rapidez com que dás a volta ao ciclo, não o tamanho do que constróis.",
+ extra:`<h3 style="margin-top:36px">Métricas: as que enganam e as que contam</h3>
+ <div class="grid2" style="margin-top:14px">
+  <div class="fig" style="border-top:4px solid var(--bad)"><b>De vaidade</b><p class="cap" style="margin-top:2px">Sobem quase sempre e não dizem se o negócio funciona.</p><ul style="margin:0;padding-left:20px"><li>Visitas ao site</li><li>Número de demos feitas</li><li>Utilizadores registados</li><li>Gostos no LinkedIn</li></ul></div>
+  <div class="fig" style="border-top:4px solid var(--ls)"><b>As que contam</b><p class="cap" style="margin-top:2px">Mostram se os clientes ganham alguma coisa e ficam.</p><ul style="margin:0;padding-left:20px"><li>Quantos clientes usam a app todas as semanas</li><li>Quantos renovam a mensalidade, e quantos saem</li><li>Horas poupadas medidas no cliente</li><li>Quantos pilotos passam a pagos</li></ul></div>
+ </div>`,
+ pts:[
+  ["Produto mínimo viável (MVP)","A versão mais pequena que te deixa aprender com clientes reais. Não é um produto mau, é um teste.","Antes de uma plataforma, uma app que faz uma só coisa para um só cliente: ler encomendas em PDF e lançá-las no PHC."],
+  ["MVP feito à mão","Faz à mão o que um dia vai ser automático, para ver se alguém paga por isso.","Durante 2 semanas tratas tu das encomendas do cliente com o Claude. Se ele não quer pagar por isso feito à mão, também não vai pagar pela app."],
+  ["Aprendizagem validada","Progresso não é código escrito, é o que ficaste a saber sobre o cliente, com provas.","No fim de cada piloto escreve três linhas: o que acreditávamos, o que vimos, o que muda."],
+  ["Pivotar ou perseverar","De tempos a tempos decides com os dados: continuas, ou mudas uma peça da estratégia (cliente, problema, canal, preço).","Se os donos não usam a app mas os administrativos adoram, talvez o cliente certo seja outro."],
+  ["Lotes pequenos","Entregar pouco de cada vez mostra os erros cedo, quando ainda são baratos de corrigir.","Melhorias pequenas todas as semanas em vez de uma versão grande a cada 3 meses."],
+  ["Os 5 porquês","Quando algo falha, pergunta \"porquê?\" cinco vezes até chegar à causa de fundo.","É o que já fazes com um alarme no robô: não paras no sintoma."],
+  ["O motor da mensalidade","Num negócio de mensalidade cresces se entram mais clientes do que saem. Reter vale tanto como vender.","Vê todos os meses quem cancelou e porquê. Se começam a sair, resolve isso antes de vender mais."]
+ ],
+ notes:["Responde ao maior risco do teu plano: passar meses a construir uma app que as PMEs depois não usam. Testa primeiro, constrói depois.","Complementa o Hormozi: o Hormozi diz como montar a oferta, o Ries diz como testá-la depressa com clientes reais.","Tens vantagem: na robótica já trabalhas assim (testar no robô, ajustar, voltar a testar). É o mesmo ciclo, aplicado ao negócio."]},
+
+{id:"habitos-atomicos",k:"var(--ha)",t:"Hábitos Atómicos",a:"James Clear",f:"Rotina",
+ lead:"Pequenas mudanças, repetidas todos os dias, dão resultados enormes com o tempo. O James Clear explica que não falhamos por falta de força de vontade: falhamos porque o sistema à nossa volta está mal montado. Em vez de metas, constrói sistemas. Em vez de \"quero fazer\", pensa \"sou o tipo de pessoa que faz\".",
+ fig:haCurva,cap:"1% melhor por dia dá 37 vezes melhor ao fim de um ano. No início a curva fica abaixo do que esperas e parece que nada muda. É aí que a maioria desiste.",
+ extra:`<h3 style="margin-top:36px">As 4 leis para criar um hábito (e o inverso para largar um)</h3>
+ <ol class="steps">
+  <li><b>1. Torna-o óbvio</b><span>Põe o sinal à vista. Para largar: esconde-o.</span></li>
+  <li><b>2. Torna-o atraente</b><span>Junta-o a algo de que gostas. Para largar: lembra-te do que te custa.</span></li>
+  <li><b>3. Torna-o fácil</b><span>Uma versão de 2 minutos. Para largar: põe obstáculos.</span></li>
+  <li><b>4. Torna-o satisfatório</b><span>Recompensa imediata, uma cruz no calendário. Para largar: torna-o desagradável.</span></li>
+ </ol>`,
+ pts:[
+  ["Sistemas, não metas","Quem ganha e quem perde costuma ter as mesmas metas. O que os distingue é o que fazem todos os dias.","Meta: \"ter 5 clientes em 2027\". Sistema: \"todas as semanas falo com 2 PMEs e faço 1 demo\"."],
+  ["Hábitos de identidade","A mudança mais forte é mudar quem achas que és. Cada vez que cumpres o hábito é um voto nessa identidade.","\"Sou alguém que constrói produtos\", e não \"estou a tentar montar um negócio\"."],
+  ["Empilhar hábitos","Liga o hábito novo a um que já tens: \"depois de [o que já faço], vou [o novo]\".","\"Depois do jantar, abro o portátil e faço 30 minutos ao negócio.\""],
+  ["Regra dos 2 minutos","Começa com uma versão que leve 2 minutos. Primeiro aprende a aparecer, depois melhora.","Estudar INFORM: \"abro o treinador e faço 1 exercício\". Quase sempre acabas por fazer mais."],
+  ["Desenha o ambiente","É mais fácil mudar o que está à tua volta do que confiar na força de vontade.","Telemóvel noutra divisão durante o bloco de trabalho; o livro em cima da mesa, não na estante."],
+  ["Nunca falhes duas vezes","Falhar um dia é normal. Falhar dois seguidos é o início de um hábito novo.","Se hoje não deu, amanhã fazes pelo menos a versão de 2 minutos."]
+ ],
+ notes:["É o motor dos outros livros: o plano de crescimento, o estudo de INFORM e o negócio só avançam com blocos pequenos todos os dias.","Para o produto: as 4 leis servem também para as tuas apps. Uma app que a equipa da PME usa todos os dias (óbvia, fácil, com resultado imediato) é uma mensalidade que ninguém cancela.","Treino: escolhe <b>um</b> hábito, escreve a frase \"depois de ___, vou ___\" e marca no calendário cada dia que cumpres."]},
+
+{id:"diario-ceo",k:"var(--dc)",t:"Diário de um CEO",a:"Steven Bartlett",f:"A estudar",
+ lead:"O Steven Bartlett, criador do podcast The Diary of a CEO, juntou em 33 leis o que aprendeu a montar empresas e a entrevistar gente de sucesso. As leis estão em quatro pilares: o eu, a história, a filosofia e a equipa. Cada lei é curta e apoiada em estudos de psicologia, por isso lê-se bem uma por dia.",
+ fig:dcTemplo,cap:"As 33 leis em quatro pilares. Começa pelo eu: se tu não estás em ordem, o resto não aguenta.",
+ extra:`<h3 style="margin-top:36px">Os 5 baldes, por esta ordem (lei 1)</h3>
+ <p class="cap" style="margin-bottom:10px">Cada balde ajuda a encher o seguinte. Quem salta para a reputação sem conhecimento nem competências fica sem nada por trás.</p>
+ <ol class="steps">
+  <li><b>1. Conhecimento</b><span>Ler, estudar, perguntar. Estes livros, o INFORM, o PHC.</span></li>
+  <li><b>2. Competências</b><span>Pôr o conhecimento a funcionar: o primeiro MCP para o PHC a correr.</span></li>
+  <li><b>3. Rede</b><span>Pessoas que sabem o que fazes: clientes, parceiros, colegas da indústria.</span></li>
+  <li><b>4. Recursos</b><span>Dinheiro e tempo que a rede e as competências te trazem.</span></li>
+  <li><b>5. Reputação</b><span>O que dizem de ti quando não estás. Vem por último e protege tudo o resto.</span></li>
+ </ol>`,
+ pts:[
+  ["Para dominar, ensina","Comprometer-te a ensinar algo em público obriga-te a aprendê-lo a sério.","Publica no LinkedIn uma ideia de cada livro que estudas. Aprendes melhor e ganhas autoridade ao mesmo tempo."],
+  ["Evita o \"papel de parede\"","Mensagens que toda a gente usa tornam-se invisíveis, como o papel de parede de uma sala.","\"Transformação digital com AI\" é papel de parede. Um vídeo de 30 segundos com uma encomenda a entrar sozinha no PHC não é."],
+  ["Os primeiros 5 segundos","São eles que decidem se alguém te presta atenção ou passa à frente.","Começa cada demo pelo resultado (\"isto poupou 6 horas esta semana\"), não pela tecnologia."],
+  ["Ganha no 1%","Os líderes ganham nos pormenores que a concorrência ignora. Pequenos desvios também se acumulam em grandes falhas.","É o Hábitos Atómicos aplicado ao negócio: cuida da mensagem de erro, do email de boas-vindas, da fatura bem feita."],
+  ["Falha mais do que a concorrência","Quem faz mais testes rápidos e baratos aprende mais depressa e acaba por ganhar.","É o Lean Startup: pilotos pequenos, muitos, e aprender com cada um."],
+  ["A pressão é um privilégio","O stress faz mal sobretudo quando o vês como uma ameaça. Visto como sinal de que estás onde queres, ajuda.","Arranque de uma célula com o cliente ao lado: é pressão porque o trabalho importa."],
+  ["Faz um pré-mortem","Antes de começar, imagina que o projeto já falhou e pergunta porquê. Os riscos aparecem antes de custarem dinheiro.","Antes de cada piloto: \"daqui a 3 meses o cliente cancelou. O que aconteceu?\""],
+  ["Pergunta \"quem?\", não \"como?\"","Em vez de aprenderes a fazer tudo, procura a melhor pessoa para cada coisa.","Um parceiro PHC certificado ou um comercial com contactos nas PMEs pode valer mais do que meses a aprender sozinho."]
+ ],
+ notes:["Ainda por estudar. Sugestão: uma lei por dia útil (cerca de 7 semanas), com uma linha escrita sobre onde a usaste.","Funciona como revisão dos outros livros: há leis que repetem o Clear (1% e hábitos), o Ries (falhar depressa), o Cialdini e o Hormozi (preço com 3 opções, a que ele chama efeito Goldilocks).","Para o teu objetivo, os pilares mais úteis são a <b>história</b> (como as PMEs te ouvem) e a <b>equipa</b> (quem contratas ou com quem fazes parceria quando o negócio crescer)."]}
+
+];
+
+document.getElementById('livros').innerHTML=books.map((b,i)=>`
+<section class="band book" id="${b.id}" style="--k:${b.k}" hidden>
+ <div class="in">
+  <div class="head">
+   <div class="spine" style="background:${b.k}"></div>
+   <div>
+    <span class="tag" style="background:${b.k}">${b.f}</span>
+    <h2>${b.t}</h2>
+    <p class="meta">${b.a}</p>
+    <p class="lead">${b.lead}</p>
+   </div>
+  </div>
+  <div class="grid2">
+   <figure class="fig">${b.fig}<figcaption>${b.cap}</figcaption></figure>
+   <div class="notes"><h3>As minhas notas</h3><ul>${b.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>
+  </div>
+  ${b.extra||''}
+  <h3 style="margin-top:36px">Pontos-chave</h3>
+  <div class="pts">${b.pts.map(p=>pt(...p)).join('')}</div>
+  ${b.plan?`<h3>Plano de treino de 8 semanas</h3><div class="plan fig">${b.plan.map(([w,d])=>`<div><b>${w}</b>${d}</div>`).join('')}</div>`:''}
+  ${b.warn?`<p class="warn"><b>Atenção.</b> ${b.warn}</p>`:''}
+  <div class="pager">${books[i-1]?`<a href="#${books[i-1].id}">← ${books[i-1].t}</a>`:'<span></span>'}<a class="mid" href="#inicio">Voltar à estante</a>${books[i+1]?`<a href="#${books[i+1].id}">${books[i+1].t} →</a>`:'<span></span>'}</div>
+ </div>
+</section>`).join('');
+
+const box=document.getElementById('laws'),out=document.getElementById('law');
+const lbl={u:"Útil para o negócio",n:"Neutra",m:"Manipulação, evitar tal como está escrita"};
+box.innerHTML=laws.map((l,i)=>`<button type="button" class="${l[2]}" id="lei-${i+1}" aria-pressed="false" aria-label="Lei ${i+1}: ${l[0]}">${i+1}</button>`).join('');
+function show(i){
+ const l=laws[i];
+ box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ out.innerHTML=`<span class="tag" style="background:${l[2]==='u'?'#a87405':l[2]==='m'?'var(--bad)':'#6b615a'}">Lei ${i+1} · ${lbl[l[2]]}</span><b>${l[0]}</b>${l[1]?`<p>${l[1]}</p>`:''}${l[3]?`<p><strong>Na prática:</strong> ${l[3]}</p>`:''}`;
+}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...box.children].indexOf(b))});
+document.querySelectorAll('.filt button').forEach(f=>f.addEventListener('click',()=>{
+ document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===f));
+ const v=f.dataset.f;
+ box.querySelectorAll('button').forEach(b=>b.classList.toggle('dim',v!=='all'&&!b.classList.contains(v)));
+}));
+show(12);
+
+// cada livro é uma página: o endereço (#id) decide o que se vê
+const hero=document.getElementById('inicio'),foot=document.getElementById('acrescentar');
+function route(){
+ const id=decodeURIComponent(location.hash.slice(1)),b=books.find(x=>x.id===id);
+ hero.hidden=foot.hidden=!!b;
+ document.querySelectorAll('.book').forEach(s=>s.hidden=!b||s.id!==id);
+ document.querySelectorAll('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h===(b?id:'inicio'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=b?b.t+' · A minha biblioteca':'A minha biblioteca';
+ if(id==='acrescentar')foot.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
+ const cur=document.querySelector('nav a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
