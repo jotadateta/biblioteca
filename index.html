@@ -6,195 +6,186 @@
 <title>A minha biblioteca</title>
 <meta name="claude:search" content="Biblioteca pessoal de notas de livros, em português: cada livro tem resumo, ideia central, pontos-chave e notas de aplicação, explicados com diagramas desenhados à mão em SVG. Abre com uma estante ilustrada onde se escolhe o livro. Parecido com um caderno de leituras ou um resumo de livros de desenvolvimento pessoal, negociação, persuasão, negócios e hábitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1f1a17,#f2ece6);--mut:light-dark(#5d544e,#b9aea6);
---line:light-dark(#e6dfd8,#3a302b);--card:light-dark(#f6f2ee,#211a17);
---wine:light-dark(#4a1622,#2b0c13);--gold:#f2b632;--wood:light-dark(#8a5a36,#5e3b22);
---g:#26262b;--c:#d9822b;--v:#22668d;--ci:#7b3f98;--ho:#2e7d4f;--ls:#3949ab;--ha:#be185d;--dc:#0f766e;
---hoT:light-dark(#2a7048,#6cc596);--lsT:light-dark(#3949ab,#9aa8ff);--haT:light-dark(#be185d,#f472b6);--bad:#c4372b}
+--bg:light-dark(#fff,#151515);--ink:light-dark(#191919,#efeeec);--mut:light-dark(#595959,#adaba7);
+--line:light-dark(#d9d9d9,#383838);--soft:light-dark(#f3f3f3,#202020);
+--useful:#f2a93b;--bad:light-dark(#c22b20,#ff8a7d);
+--sans:"Schibsted Grotesk",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+--gut:max(5vw,20px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:24px;margin-bottom:8px}
-p{margin:0 0 12px}a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:18px;line-height:1.3;letter-spacing:-.005em}
+p{margin:0 0 12px}ul,ol{margin:0}figure{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--kt,var(--ink));outline-offset:3px}
+h1:focus{outline:0}
 .in{max-width:1240px;margin:0 auto}
-.hero{background:var(--wine);color:#f7efe6}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{color:#e9d9cc;max-width:46ch;font-size:17px}
-.hero svg{width:100%;height:auto;display:block}
-.hero svg a{cursor:pointer}.hero svg a:hover .sp,.hero svg a:focus .sp{transform:translateY(-10px)}
-.sp{transition:transform .2s}
-.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
-.path li{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:14px}
-.path b{color:var(--gold);display:block;font-size:13px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
-nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px}
-nav a:hover,nav a:focus-visible{background:var(--card)}
-nav i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.scroll{overflow-x:auto}
-.book{border-bottom:1px solid var(--line)}
-.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-bottom:28px}
-.spine{width:64px;height:150px;border-radius:4px 6px 6px 4px;position:relative;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
-.spine::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:rgba(255,255,255,.18);border-radius:4px 0 0 4px}
-.spine::after{content:"";position:absolute;left:12px;right:12px;top:22px;height:8px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.meta{color:var(--mut);font-size:15px;margin:6px 0 10px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-right:6px}
-.lead{font-size:clamp(18px,2vw,21px);max-width:62ch}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.fig{background:var(--card);border-radius:14px;padding:clamp(14px,2vw,24px)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption,.cap{font-size:14px;color:var(--mut);margin-top:8px}
-figure{margin:0}
-.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:24px 0}
-.pt{border-top:3px solid var(--k);padding:14px 2px 4px}
-.pt h4{margin:0 0 6px;font-size:17px}
-.pt p{margin:0;color:var(--mut);font-size:15.5px}
-.pt .ex{color:var(--ink);margin-top:8px;font-size:15.5px}
-.pt .ex b{color:var(--k)}
-.notes{background:var(--k);color:#fff;border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:20px}
-.notes h3{color:#fff}.notes ul{margin:0;padding-left:20px}.notes li{margin-bottom:8px}
-.sum{max-width:72ch;margin:0 0 32px}.sum p{margin-bottom:14px}
-.warn{border-left:4px solid var(--bad);padding:6px 0 6px 16px;margin:20px 0;max-width:75ch}
-.laws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
-.laws button{aspect-ratio:1;border:0;border-radius:6px;font:700 15px Inter,sans-serif;cursor:pointer;color:#fff;min-height:36px}
-.laws button.n{background:light-dark(#d8d1ca,#4a403a);color:var(--ink)}
-.laws button.u{background:var(--gold);color:#2a1a00}
-.laws button.m{background:var(--bad)}
-.laws button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
-.laws button.dim{opacity:.22}
-.filt{display:flex;flex-wrap:wrap;gap:8px}
-.filt button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
-.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.filt i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.law{min-height:110px;background:var(--bg);border-radius:10px;padding:14px;margin-top:8px}
-.law b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;display:block;margin-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s;padding:0;list-style:none;margin:0}
-.steps li{background:var(--bg);border-radius:10px;padding:12px;position:relative}
-.steps li b{display:block;color:var(--k);font-size:15px}
-.steps li span{font-size:14px;color:var(--mut)}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.bar div{background:var(--k);color:#fff;border-radius:6px;padding:6px 10px;font-weight:700;white-space:nowrap}
-.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.plan div{background:var(--bg);border-radius:10px;padding:12px;font-size:14.5px}
-.plan b{display:block;color:var(--k)}
-footer{background:var(--wine);color:#e9d9cc}
-nav a[aria-current=page]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.book{border-bottom:0;min-height:70vh}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
-.pager a{padding:10px 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
-.pager a:hover,.pager a:focus-visible{background:var(--card)}
-.pager .mid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pager .mid:hover{background:var(--ink);opacity:.85}
-footer h2{color:#fff;margin-bottom:12px}
-footer ol{padding-left:20px;max-width:70ch}
-footer a{color:var(--gold)}
-@media(max-width:820px){.hero .in,.grid2{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.head{grid-template-columns:minmax(0,1fr)}.spine{display:none}.laws{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sp{transition:none}}
+.band{padding-inline:var(--gut)}
+.cap{color:var(--mut);font-size:15px;margin:0}
+
+/* barra */
+.bar-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-top .in{display:flex;align-items:stretch;gap:24px;min-height:56px}
+.bar-top a{display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.brand{font-weight:700;flex:none}.brand .short{display:none}
+.links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font-size:14px;color:var(--mut);border-block:3px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a:focus-visible,.brand:focus-visible{outline-offset:-3px}
+.links a[aria-current]{color:var(--ink);border-bottom-color:currentColor}
+
+/* estante */
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;padding-block:clamp(32px,4.5vw,56px)}
+.intro h1{font-size:clamp(40px,6.4vw,80px);line-height:.98;letter-spacing:-.04em}
+.intro p{font:400 18px/1.5 var(--serif);margin:0;max-width:52ch}
+.shelf{list-style:none;padding:0 var(--gut);border-bottom:12px solid var(--ink)}
+.shelf+.shelf{margin-top:40px}
+.shelf .in{display:flex;align-items:flex-end;gap:4px;height:clamp(380px,54vh,520px)}
+.sp{flex:1 1 0;max-width:168px;height:var(--h);background:var(--k);color:var(--on);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:20px 8px;transition:transform .18s ease-out}
+.sp:hover,.sp:focus-visible{transform:translateY(-12px)}
+.sp b{writing-mode:vertical-rl;transform:rotate(180deg);flex:1;display:flex;flex-direction:column;justify-content:center;font-size:clamp(18px,2.05vw,26px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.sp span{font-size:14px;text-align:center;line-height:1.2}
+.sp svg{width:28px;height:28px;flex:none}
+
+/* catálogo */
+.block{padding-block:clamp(40px,5vw,72px)}
+.cat{list-style:none;padding:0;margin-top:24px;border-top:2px solid var(--ink)}
+.cat a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--line);text-decoration:none}
+.cat a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cat b{display:block;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.cat .who,.cat .th{color:var(--mut);font-size:15px}
+.cat .th{padding-top:3px}
+.cat .th i{display:inline-block;width:12px;height:12px;background:var(--k);margin-right:10px}
+.cat .d{font:400 17px/1.5 var(--serif)}
+
+/* página do livro */
+.cover{background:var(--k);color:var(--on);padding-block:clamp(32px,5vw,72px)}
+.cover .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end}
+.cover .th{font-weight:600;margin:0 0 16px}
+.cover h1{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.035em}
+.cover .who{margin:20px 0 0;font-size:17px}
+.cover .lead{font:400 clamp(18px,1.6vw,20px)/1.5 var(--serif);margin:0}
+.cover :focus-visible{outline-color:currentColor}
+.read{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:start}
+.sum{font:400 18px/1.62 var(--serif);max-width:66ch;margin-top:20px}
+.sum p{margin-bottom:1em}.sum p:last-child{margin:0}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fig figcaption{font-size:15px;color:var(--mut);margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.do{margin-top:40px}
+.do ul{list-style:none;padding:0;margin-top:12px}
+.do li{padding-block:12px;border-top:1px solid var(--line)}
+.do li:first-child{border-top:2px solid var(--kt)}
+.sec{margin-top:clamp(48px,5vw,72px)}
+.sec>.cap{margin-top:8px;max-width:70ch}
+.pts{margin-top:20px;border-top:2px solid var(--ink)}
+.pt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:8px 40px;padding-block:20px;border-bottom:1px solid var(--line)}
+.pt p{margin:0}
+.pt .ex{color:var(--mut)}.pt .ex b{color:var(--kt);font-weight:600}
+.warn{margin:40px 0 0;padding:20px 24px;background:var(--soft);max-width:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:4px 24px}
+.warn b{color:var(--bad)}.warn span{max-width:80ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start;margin-top:24px}
+.steps+.pair{margin-top:48px}
+.pair h3{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:24px;padding:0;list-style:none;margin-top:20px}
+.steps li{border-top:4px solid var(--kt);padding-top:12px}
+.steps b{display:block;line-height:1.3;margin-bottom:4px}
+.steps span{font-size:15px;color:var(--mut)}
+.bars{display:grid;gap:4px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar div{background:var(--k);color:var(--on);padding:8px 12px;font-weight:600;white-space:nowrap}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.plan div{border-top:4px solid var(--kt);padding-top:12px;font-size:15px}.plan b{display:block;font-size:16px}
+.list{list-style:none;padding:0;margin-top:12px}
+.list li{border-top:1px solid var(--line);padding-block:10px}
+
+/* 48 leis */
+.filt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}
+.filt button{font:500 16px var(--sans);border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);padding:0;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.filt button:hover{color:var(--ink)}
+.filt button[aria-pressed=true]{color:var(--ink);border-color:currentColor}
+.filt i{width:14px;height:14px}
+.laws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.laws button{aspect-ratio:1;border:0;font:600 16px var(--sans);cursor:pointer;min-height:36px;padding:0}
+.u{background:var(--useful);color:#191919}
+.n{background:light-dark(#e2e2e2,#3a3a3a);color:var(--ink)}
+.m{background:#c22b20;color:#fff}
+.laws button:hover{text-decoration:underline;text-underline-offset:4px}
+.laws button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:0;z-index:1;box-shadow:inset 0 0 0 3px var(--bg)}
+.laws button.dim{opacity:.18}
+.law{min-height:220px;border-top:2px solid var(--ink);padding-top:16px}
+.law .kind{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.law .kind i{width:14px;height:14px}
+.law h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em;margin:12px 0}
+.law p{font:400 18px/1.55 var(--serif)}
+
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.pager a{background:var(--k);color:var(--on);padding:28px var(--gut);text-decoration:none;min-height:112px}
+.pager a:hover b{text-decoration:underline;text-underline-offset:4px}
+.pager a:focus-visible{outline-color:var(--on);outline-offset:-6px}
+.pager a:last-child{text-align:right}.pager a:only-child{grid-column:1/-1}
+.pager span{display:block;font-size:15px}.pager b{font-size:clamp(18px,2vw,24px);line-height:1.2}
+
+footer{background:var(--soft)}
+footer .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px}
+footer p{font:400 17px/1.55 var(--serif);max-width:66ch}
+
+@media(max-width:860px){
+ .intro,.cover .in,.read,.pair,footer .in{grid-template-columns:minmax(0,1fr)}
+ .pt{grid-template-columns:minmax(0,1fr)}
+ .warn{grid-template-columns:minmax(0,1fr)}
+ .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cat a{grid-template-columns:minmax(0,1fr)}.cat .th{padding:0}
+}
+/* no telemóvel os livros ficam deitados, em pilha */
+@media(max-width:700px){
+ .shelf .in{flex-direction:column;align-items:stretch;height:auto;gap:3px}
+ .sp{flex:none;max-width:none;height:auto;min-height:60px;width:var(--h);flex-direction:row;padding:10px 16px;gap:12px}
+ .sp:nth-child(even){margin-left:auto}
+ .sp:hover,.sp:focus-visible{transform:none}
+ .sp b{writing-mode:horizontal-tb;transform:none;font-size:18px;line-height:1.15}
+ .sp span{display:none}.sp svg{width:22px;height:22px}
+ .on-book .brand .long{display:none}.on-book .brand .short{display:inline}
+ .bar-top .in{gap:20px}.links{gap:20px}
+ .laws{grid-template-columns:repeat(6,minmax(0,1fr))}.law{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.sp{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="band hero" id="inicio">
- <div class="in">
-  <div>
-   <h1>A minha biblioteca</h1>
-   <p style="margin-top:14px">As ideias principais de cada livro: um resumo, os pontos-chave e como os pôr em prática, explicados com diagramas. Toca num livro da estante para o abrir.</p>
-   <ul class="path" aria-label="Temas">
-    <li><b>Relações</b>Carnegie</li>
-    <li><b>Negociação</b>Chris Voss</li>
-    <li><b>Persuasão</b>Cialdini</li>
-    <li><b>Poder</b>Robert Greene</li>
-    <li><b>Negócio</b>Hormozi, Ries e Bartlett</li>
-    <li><b>Hábitos</b>James Clear</li>
-   </ul>
-  </div>
-  <svg viewBox="0 0 600 400" role="img" aria-label="Estante com oito livros">
-   <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1d2a"/><stop offset="1" stop-color="#3c111b"/></linearGradient>
-    <radialGradient id="glow" cx=".2" cy=".1" r=".9"><stop offset="0" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06a40"/><stop offset="1" stop-color="#6e4426"/></linearGradient>
-   </defs>
-   <rect width="600" height="400" rx="16" fill="url(#wall)"/>
-   <rect width="600" height="400" rx="16" fill="url(#glow)"/>
-   <!-- candeeiro -->
-   <path d="M64 30 L64 60" stroke="#2a0c12" stroke-width="3"/>
-   <path d="M40 60 Q64 46 88 60 L80 82 L48 82 Z" fill="#f2b632"/><path d="M64 52 Q80 54 88 60 L80 82 L64 82 Z" fill="#c98f19"/>
-   <ellipse cx="64" cy="84" rx="16" ry="4" fill="#fff4cf"/>
-   <!-- planta -->
-   <path d="M520 318 L556 318 L550 352 L526 352 Z" fill="#b5532f"/><path d="M538 318 L556 318 L550 352 L538 352 Z" fill="#8f3e21"/>
-   <path d="M538 318 C520 280 500 270 494 250 C516 258 532 280 538 318" fill="#3f8a4a"/>
-   <path d="M538 318 C548 270 572 252 586 246 C582 274 556 296 538 318" fill="#2f6d39"/>
-   <path d="M538 318 C536 280 540 248 548 226 C556 254 548 290 538 318" fill="#4fa05a"/>
-   <!-- prateleira -->
-   <rect x="20" y="352" width="560" height="18" rx="3" fill="url(#pl)"/>
-   <rect x="20" y="352" width="560" height="4" fill="#c08a5c"/>
-   <rect x="30" y="370" width="540" height="10" fill="#2a0c12" opacity=".5"/>
-   <!-- livros -->
-   <g font-family="DM Serif Display, Georgia, serif" font-size="21" fill="#fff" text-anchor="middle">
-    <a href="#leis-do-poder" aria-label="As 48 Leis do Poder"><g class="sp">
-     <rect x="34" y="112" width="52" height="240" rx="4" fill="#26262b"/><rect x="76" y="112" width="10" height="240" fill="#000" opacity=".25"/><rect x="34" y="112" width="5" height="240" fill="#fff" opacity=".18"/>
-     <rect x="43" y="132" width="34" height="3" fill="#f2b632"/><rect x="43" y="140" width="34" height="3" fill="#f2b632"/><rect x="43" y="320" width="34" height="3" fill="#f2b632"/>
-     <text transform="translate(65.0 236.0) rotate(-90)" fill="#f2b632">48 Leis do Poder</text></g></a>
-    <a href="#carnegie" aria-label="Como Fazer Amigos e Influenciar Pessoas"><g class="sp">
-     <rect x="90" y="140" width="52" height="212" rx="4" fill="#d9822b"/><rect x="132" y="140" width="10" height="212" fill="#000" opacity=".25"/><rect x="90" y="140" width="5" height="212" fill="#fff" opacity=".18"/>
-     <circle cx="116.0" cy="168" r="9" fill="none" stroke="#fff" stroke-width="3"/>
-     <text transform="translate(121.0 268.0) rotate(-90)">Fazer Amigos</text></g></a>
-    <a href="#voss" aria-label="Never Split the Difference"><g class="sp">
-     <rect x="146" y="124" width="52" height="228" rx="4" fill="#22668d"/><rect x="188" y="124" width="10" height="228" fill="#000" opacity=".25"/><rect x="146" y="124" width="5" height="228" fill="#fff" opacity=".18"/>
-     <path d="M158 148 h26 M158 158 h18" stroke="#fff" stroke-width="3"/>
-     <text transform="translate(177.0 260.0) rotate(-90)">Never Split</text></g></a>
-    <a href="#cialdini" aria-label="Influence"><g class="sp">
-     <rect x="202" y="150" width="52" height="202" rx="4" fill="#7b3f98"/><rect x="244" y="150" width="10" height="202" fill="#000" opacity=".25"/><rect x="202" y="150" width="5" height="202" fill="#fff" opacity=".18"/>
-     <polygon points="228.0,166 237.0,172 237.0,183 228.0,189 219.0,183 219.0,172" fill="none" stroke="#fff" stroke-width="3"/>
-     <text transform="translate(233.0 273.0) rotate(-90)">Influence</text></g></a>
-    <a href="#hormozi" aria-label="$100M Offers"><g class="sp">
-     <rect x="258" y="132" width="52" height="220" rx="4" fill="#2e7d4f"/><rect x="300" y="132" width="10" height="220" fill="#000" opacity=".25"/><rect x="258" y="132" width="5" height="220" fill="#fff" opacity=".18"/>
-     <circle cx="284.0" cy="160" r="10" fill="none" stroke="#f2b632" stroke-width="3"/><path d="M284.0 153 v14" stroke="#f2b632" stroke-width="3"/>
-     <text transform="translate(289.0 264.0) rotate(-90)">$100M Offers</text></g></a>
-    <a href="#lean-startup" aria-label="The Lean Startup"><g class="sp">
-     <rect x="314" y="146" width="52" height="206" rx="4" fill="#3949ab"/><rect x="356" y="146" width="10" height="206" fill="#000" opacity=".25"/><rect x="314" y="146" width="5" height="206" fill="#fff" opacity=".18"/>
-     <circle cx="340.0" cy="172" r="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="43 14"/>
-     <text transform="translate(345.0 271.0) rotate(-90)">Lean Startup</text></g></a>
-    <a href="#habitos-atomicos" aria-label="Hábitos Atómicos"><g class="sp">
-     <rect x="370" y="118" width="52" height="234" rx="4" fill="#be185d"/><rect x="412" y="118" width="10" height="234" fill="#000" opacity=".25"/><rect x="370" y="118" width="5" height="234" fill="#fff" opacity=".18"/>
-     <rect x="384" y="148" width="6" height="8" fill="#fff"/><rect x="393" y="142" width="6" height="14" fill="#fff"/><rect x="402" y="134" width="6" height="22" fill="#fff"/>
-     <text transform="translate(401.0 257.0) rotate(-90)">Hábitos Atómicos</text></g></a>
-    <a href="#diario-ceo" aria-label="Diário de um CEO"><g class="sp">
-     <rect x="426" y="128" width="52" height="224" rx="4" fill="#0f766e"/><rect x="468" y="128" width="10" height="224" fill="#000" opacity=".25"/><rect x="426" y="128" width="5" height="224" fill="#fff" opacity=".18"/>
-     <rect x="441" y="144" width="9" height="9" fill="#fff"/><rect x="454" y="144" width="9" height="9" fill="#fff" opacity=".6"/><rect x="441" y="157" width="9" height="9" fill="#fff" opacity=".6"/><rect x="454" y="157" width="9" height="9" fill="#fff"/>
-     <text transform="translate(457.0 262.0) rotate(-90)">Diário de um CEO</text></g></a>
-   </g>
-  </svg>
- </div>
-</header>
-
-<nav aria-label="Livros"><div class="scroll">
- <a href="#inicio">Estante</a>
- <a href="#leis-do-poder"><i style="background:var(--g)"></i>48 Leis do Poder</a>
- <a href="#carnegie"><i style="background:var(--c)"></i>Fazer Amigos</a>
- <a href="#voss"><i style="background:var(--v)"></i>Never Split the Difference</a>
- <a href="#cialdini"><i style="background:var(--ci)"></i>Influence</a>
- <a href="#hormozi"><i style="background:var(--ho)"></i>$100M Offers</a>
- <a href="#lean-startup"><i style="background:var(--ls)"></i>The Lean Startup</a>
- <a href="#habitos-atomicos"><i style="background:var(--ha)"></i>Hábitos Atómicos</a>
- <a href="#diario-ceo"><i style="background:var(--dc)"></i>Diário de um CEO</a>
+<nav class="bar-top band" aria-label="Navegação"><div class="in">
+ <a class="brand" href="#inicio"><span class="long">A minha biblioteca</span><span class="short">← Estante</span></a>
+ <div class="links" id="links"></div>
 </div></nav>
+
+<div id="inicio">
+ <header class="band"><div class="in intro">
+  <h1 tabindex="-1">A minha biblioteca</h1>
+  <p>As ideias principais de cada livro: um resumo, os pontos-chave e como os pôr em prática, explicados com diagramas. Toca num livro da estante para o abrir.</p>
+ </div></header>
+ <div id="estante"></div>
+ <section class="band block" id="catalogo"><div class="in">
+  <h2>Catálogo</h2>
+  <ul class="cat" id="cat"></ul>
+ </div></section>
+</div>
 
 <main id="livros"></main>
 
-<footer class="band" id="acrescentar">
+<footer class="band block" id="acrescentar">
  <div class="in">
   <h2>Sobre esta biblioteca</h2>
-  <p style="max-width:70ch">Resumos e notas de leitura em português, com diagramas originais. Não substituem os livros: servem para decidir qual ler a seguir e para rever as ideias principais depois de o ler.</p>
-  <p style="max-width:70ch">A biblioteca vai crescendo à medida que se leem livros novos.</p>
+  <div>
+   <p>Resumos e notas de leitura em português, com diagramas originais. Não substituem os livros: servem para decidir qual ler a seguir e para rever as ideias principais depois de o ler.</p>
+   <p>A biblioteca vai crescendo à medida que se leem livros novos.</p>
+  </div>
  </div>
 </footer>
 
@@ -251,69 +242,65 @@ const laws=[
 ["Assume a ausência de forma","Sê adaptável como a água. O que é rígido parte-se.","u","O mundo muda depressa. Agarrar-se ao resultado, não à ferramenta."]
 ];
 
-const pt=(h,p,ex)=>`<div class="pt"><h4>${h}</h4><p>${p}</p>${ex?`<p class="ex"><b>Exemplo:</b> ${ex}</p>`:''}</div>`;
+const pt=(h,p,ex)=>`<div class="pt"><h3>${h}</h3><p>${p}</p>${ex?`<p class="ex"><b>Exemplo:</b> ${ex}</p>`:''}</div>`;
 
-const greeneTemas=`<svg viewBox="0 0 420 300" role="img" aria-label="Os quatro temas do livro à volta do poder">
+const greeneTemas=`<svg viewBox="-16 0 452 300" role="img" aria-label="Os quatro temas do livro à volta do poder">
  <circle cx="210" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>
- <circle cx="210" cy="150" r="54" fill="#26262b"/><circle cx="210" cy="150" r="54" fill="none" stroke="#f2b632" stroke-width="3"/>
- <text x="210" y="157" text-anchor="middle" font-family="DM Serif Display,serif" font-size="24" fill="#f2b632">Poder</text>
- ${[["Controla a imagem",210,34],["Controla as emoções",360,150],["Lê as pessoas",210,268],["Pensa a longo prazo",60,150]].map(([t,x,y])=>`<g><rect x="${x-74}" y="${y-18}" width="148" height="36" rx="18" fill="var(--bg)" stroke="#26262b" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
- <path d="M210 96 V54 M264 150 H286 M210 204 V250 M156 150 H134" stroke="#f2b632" stroke-width="3"/>
+ <circle cx="210" cy="150" r="54" fill="var(--k)"/>
+ <text x="210" y="157" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="24" fill="var(--on)">Poder</text>
+ ${[["Controla a imagem",210,34],["Controla as emoções",360,150],["Lê as pessoas",210,268],["Pensa a longo prazo",60,150]].map(([t,x,y])=>`<g><rect x="${x-74}" y="${y-18}" width="148" height="36" rx="2" fill="var(--bg)" stroke="var(--kt)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
+ <path d="M210 96 V54 M264 150 H286 M210 204 V250 M156 150 H134" stroke="var(--kt)" stroke-width="3"/>
 </svg>`;
 
 const carnegieCiclo=`<svg viewBox="0 0 420 320" role="img" aria-label="Ciclo: apreço, sentir-se importante, confiança, negócio">
- <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9822b"/></marker></defs>
- <path d="M150 70 A120 120 0 0 1 300 92" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
- <path d="M340 140 A120 120 0 0 1 300 240" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
- <path d="M262 272 A120 120 0 0 1 112 250" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
- <path d="M78 196 A120 120 0 0 1 104 94" fill="none" stroke="#d9822b" stroke-width="4" marker-end="url(#ah)"/>
- ${[["Ouves e dás","apreço sincero",110,66],["O outro sente-se","importante",318,112],["Nasce a","confiança",290,262],["Fechas","negócios",92,224]].map(([a,b,x,y])=>`<g><circle cx="${x}" cy="${y}" r="46" fill="#d9822b"/><circle cx="${x-8}" cy="${y-8}" r="38" fill="#fff" opacity=".12"/><text x="${x}" y="${y-2}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#fff">${a}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-family="DM Serif Display,serif" font-size="17" fill="#fff">${b}</text></g>`).join('')}
- <text x="205" y="160" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="var(--ink)">Sentimento</text>
- <text x="205" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">pesa mais que a lógica</text>
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kt)"/></marker></defs>
+ ${["M178 42H242","M332 84V236","M242 278H178","M88 236V84"].map(d=>`<path d="${d}" fill="none" stroke="var(--kt)" stroke-width="4" marker-end="url(#ah)"/>`).join('')}
+ ${[["Ouves e dás","apreço sincero",88,42],["O outro sente-se","importante",332,42],["Nasce a","confiança",332,278],["Fechas","negócios",88,278]].map(([a,b,x,y])=>`<g><rect x="${x-84}" y="${y-36}" width="168" height="72" fill="var(--k)"/><text x="${x}" y="${y-6}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="14" fill="var(--on)">${a}</text><text x="${x}" y="${y+17}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="19" fill="var(--on)">${b}</text></g>`).join('')}
+ <text x="210" y="158" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="22" fill="var(--ink)">Sentimento</text>
+ <text x="210" y="181" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="14" fill="var(--mut)">pesa mais que a lógica</text>
 </svg>`;
 
 const vossFluxo=`<svg viewBox="0 0 420 210" role="img" aria-label="A conversa de negociação: o outro fala muito, tu falas pouco">
- <rect x="10" y="20" width="250" height="70" rx="16" fill="var(--bg)" stroke="#22668d" stroke-width="2"/>
- <path d="M60 90 L48 112 L86 90" fill="var(--bg)" stroke="#22668d" stroke-width="2"/><rect x="50" y="86" width="40" height="6" fill="var(--bg)"/>
- <text x="26" y="50" font-family="Inter,sans-serif" font-size="14" fill="var(--ink)">Cliente: «O projeto tem de estar</text>
- <text x="26" y="72" font-family="Inter,sans-serif" font-size="14" fill="var(--ink)">pronto em março.»</text>
- <rect x="250" y="112" width="160" height="50" rx="16" fill="#22668d"/>
- <path d="M370 162 L388 184 L352 162" fill="#22668d"/>
- <text x="330" y="144" text-anchor="middle" font-family="DM Serif Display,serif" font-size="22" fill="#fff">«Em março?»</text>
- <text x="10" y="150" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#22668d">Espelhar</text>
- <text x="10" y="170" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">repete 1 a 3 palavras</text>
- <text x="10" y="188" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">e ele explica o porquê</text>
+ <path d="M10 20H260V90H86L48 112L60 90H10Z" fill="var(--bg)" stroke="var(--kt)" stroke-width="2" stroke-linejoin="round"/>
+ <text x="26" y="50" font-family="Schibsted Grotesk,sans-serif" font-size="14" fill="var(--ink)">Cliente: «O projeto tem de estar</text>
+ <text x="26" y="72" font-family="Schibsted Grotesk,sans-serif" font-size="14" fill="var(--ink)">pronto em março.»</text>
+ <rect x="250" y="112" width="160" height="50" rx="2" fill="var(--k)"/>
+ <path d="M370 162 L388 184 L352 162" fill="var(--k)"/>
+ <text x="330" y="144" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="22" fill="var(--on)">«Em março?»</text>
+ <text x="10" y="150" font-family="Schibsted Grotesk,sans-serif" font-size="13" font-weight="700" fill="var(--kt)">Espelhar</text>
+ <text x="10" y="170" font-family="Schibsted Grotesk,sans-serif" font-size="13" fill="var(--mut)">repete 1 a 3 palavras</text>
+ <text x="10" y="188" font-family="Schibsted Grotesk,sans-serif" font-size="13" fill="var(--mut)">e ele explica o porquê</text>
 </svg>`;
 
 const ciaPrinc=["Reciprocidade","Compromisso","Prova social","Simpatia","Autoridade","Escassez","Unidade"];
 const ciaRoda=`<svg viewBox="0 0 420 340" role="img" aria-label="Os sete princípios da persuasão à volta do sim">
  ${(()=>{const cx=210,cy=170,R=128;const P=ciaPrinc.map((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return[cx+R*Math.cos(a),cy+R*Math.sin(a),t]});
- return `<polygon points="${P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="#7b3f98" opacity=".12" stroke="#7b3f98" stroke-width="2"/>`+
- P.map(([x,y])=>`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#7b3f98" stroke-width="1.5" opacity=".5"/>`).join('')+
- P.map(([x,y,t],i)=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="#7b3f98"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">${i+1}</text><text x="${x.toFixed(1)}" y="${(y<cy-10?y-24:y+36).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')})()}
- <circle cx="210" cy="170" r="40" fill="#7b3f98"/><text x="210" y="179" text-anchor="middle" font-family="DM Serif Display,serif" font-size="28" fill="#fff">Sim</text>
+ return `<polygon points="${P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="var(--k)" opacity=".12" stroke="var(--kt)" stroke-width="2"/>`+
+ P.map(([x,y])=>`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--kt)" stroke-width="1.5" opacity=".5"/>`).join('')+
+ P.map(([x,y,t],i)=>`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="var(--k)"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="700" fill="var(--on)">${i+1}</text><text x="${x.toFixed(1)}" y="${(y<cy-10?y-24:y+36).toFixed(1)}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')})()}
+ <circle cx="210" cy="170" r="40" fill="var(--k)"/><text x="210" y="179" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="28" fill="var(--on)">Sim</text>
 </svg>`;
 
-const hoBox=(a,b,x,y,up)=>`<g><rect x="${x}" y="${y}" width="118" height="78" rx="12" fill="var(--bg)" stroke="#2e7d4f" stroke-width="2"/><text x="${x+59}" y="${y+26}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x+59}" y="${y+44}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${b}</text><text x="${x+59}" y="${y+66}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="${up?'var(--hoT)':'var(--bad)'}">${up?'▲ aumentar':'▼ reduzir'}</text></g>`;
+const hoBox=(a,b,x,y,up)=>`<g><rect x="${x}" y="${y}" width="118" height="78" rx="2" fill="var(--bg)" stroke="var(--kt)" stroke-width="2"/><text x="${x+59}" y="${y+26}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x+59}" y="${y+44}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700" fill="var(--ink)">${b}</text><text x="${x+59}" y="${y+66}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="${up?'var(--kt)':'var(--bad)'}">${up?'▲ aumentar':'▼ reduzir'}</text></g>`;
 const hoValor=`<svg viewBox="0 0 420 232" role="img" aria-label="A equação do valor: resultado sonhado vezes certeza de que resulta, a dividir por tempo vezes esforço">
- <text x="12" y="136" font-family="DM Serif Display,serif" font-size="34" fill="var(--ink)">Valor</text>
- <text x="104" y="136" font-family="DM Serif Display,serif" font-size="34" fill="var(--ink)">=</text>
+ <text x="12" y="136" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="34" fill="var(--ink)">Valor</text>
+ <text x="104" y="136" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="34" fill="var(--ink)">=</text>
  ${hoBox("Resultado","sonhado",142,20,1)}${hoBox("Certeza de","que resulta",292,20,1)}
  <rect x="138" y="122" width="276" height="4" rx="2" fill="var(--ink)"/>
  ${hoBox("Tempo até","ao resultado",142,140,0)}${hoBox("Esforço e","sacrifício",292,140,0)}
- <text x="276" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" fill="var(--mut)">×</text>
- <text x="276" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="24" fill="var(--mut)">×</text>
+ <text x="276" y="68" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="24" fill="var(--mut)">×</text>
+ <text x="276" y="188" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="24" fill="var(--mut)">×</text>
 </svg>`;
 
 const lsCiclo=`<svg viewBox="0 0 420 330" role="img" aria-label="O ciclo construir, medir, aprender">
- <defs><marker id="ahls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--lsT)"/></marker></defs>
- <path d="M258 88 Q330 120 338 196" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
- <path d="M290 272 Q210 312 134 272" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
- <path d="M80 198 Q90 120 158 84" fill="none" stroke="var(--lsT)" stroke-width="4" marker-end="url(#ahls)"/>
- ${[["Construir",210,70],["Medir",336,250],["Aprender",84,250]].map(([t,x,y])=>`<g><circle cx="${x}" cy="${y}" r="50" fill="#3949ab"/><circle cx="${x-8}" cy="${y-8}" r="40" fill="#fff" opacity=".1"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="#fff">${t}</text></g>`).join('')}
- <g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="var(--ink)"><text x="346" y="132">Produto</text><text x="210" y="320" text-anchor="middle">Dados</text><text x="74" y="132" text-anchor="end">Ideias</text></g>
- <text x="210" y="178" text-anchor="middle" font-family="DM Serif Display,serif" font-size="20" fill="var(--ink)">Quanto mais curto,</text>
- <text x="210" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">mais depressa aprendes</text>
+ <defs><marker id="ahls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kt)"/></marker></defs>
+ <path d="M258 88 Q330 120 338 196" fill="none" stroke="var(--kt)" stroke-width="4" marker-end="url(#ahls)"/>
+ <path d="M290 272 Q210 312 134 272" fill="none" stroke="var(--kt)" stroke-width="4" marker-end="url(#ahls)"/>
+ <path d="M80 198 Q90 120 158 84" fill="none" stroke="var(--kt)" stroke-width="4" marker-end="url(#ahls)"/>
+ ${[["Construir",210,70],["Medir",336,250],["Aprender",84,250]].map(([t,x,y])=>`<g><circle cx="${x}" cy="${y}" r="50" fill="var(--k)"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="18" fill="var(--on)">${t}</text></g>`).join('')}
+ <g font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="700" fill="var(--ink)"><text x="346" y="132">Produto</text><text x="210" y="320" text-anchor="middle">Dados</text><text x="74" y="132" text-anchor="end">Ideias</text></g>
+ <text x="210" y="178" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="20" fill="var(--ink)">Quanto mais curto,</text>
+ <text x="210" y="200" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="13" fill="var(--mut)">mais depressa aprendes</text>
 </svg>`;
 
 const haCurva=(()=>{const X=d=>40+d/365*360,Y=v=>240-v/38*205;let up='',dn='';
@@ -321,28 +308,30 @@ const haCurva=(()=>{const X=d=>40+d/365*360,Y=v=>240-v/38*205;let up='',dn='';
  return `<svg viewBox="0 0 420 270" role="img" aria-label="Curva: 1% melhor por dia dá 37 vezes melhor num ano; 1% pior por dia dá quase zero">
  <path d="M40 22 V240 H404" fill="none" stroke="var(--line)" stroke-width="2"/>
  <path d="M${X(0)} ${Y(1).toFixed(1)} L${X(365)} ${Y(37.78).toFixed(1)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
- <text transform="translate(146 166) rotate(-28.9)" font-family="Inter,sans-serif" font-size="13" fill="var(--mut)">o que esperas</text>
- <path d="${dn}" fill="none" stroke="var(--bad)" stroke-width="3"/>
- <path d="${up}" fill="none" stroke="var(--haT)" stroke-width="4" stroke-linecap="round"/>
- <g font-family="Inter,sans-serif" font-size="13.5" font-weight="700">
-  <text x="390" y="24" text-anchor="end" fill="var(--haT)">+1% por dia: 37×</text>
-  <text x="396" y="230" text-anchor="end" fill="var(--bad)">−1% por dia: quase zero</text>
+ <text transform="translate(146 166) rotate(-28.9)" font-family="Schibsted Grotesk,sans-serif" font-size="13" fill="var(--mut)">o que esperas</text>
+ <path d="${dn}" fill="none" stroke="var(--ink)" stroke-width="3"/>
+ <path d="${up}" fill="none" stroke="var(--kt)" stroke-width="4" stroke-linecap="round"/>
+ <g font-family="Schibsted Grotesk,sans-serif" font-size="13.5" font-weight="700">
+  <text x="390" y="24" text-anchor="end" fill="var(--kt)">+1% por dia: 37×</text>
+  <text x="396" y="230" text-anchor="end" fill="var(--ink)">−1% por dia: quase zero</text>
  </g>
- <g font-family="Inter,sans-serif" font-size="12" fill="var(--mut)"><text x="40" y="258">dia 1</text><text x="404" y="258" text-anchor="end">1 ano</text></g>
+ <g font-family="Schibsted Grotesk,sans-serif" font-size="12" fill="var(--mut)"><text x="40" y="258">dia 1</text><text x="404" y="258" text-anchor="end">1 ano</text></g>
 </svg>`})();
 
 const dcTemplo=`<svg viewBox="0 0 420 270" role="img" aria-label="Os quatro pilares do livro: o eu, a história, a filosofia e a equipa">
- <polygon points="30,84 210,20 390,84" fill="#0f766e"/>
- <text x="210" y="72" text-anchor="middle" font-family="DM Serif Display,serif" font-size="22" fill="#fff">33 leis</text>
- <rect x="40" y="84" width="340" height="16" fill="#0b5a54"/>
- ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<g><rect x="${x-26}" y="104" width="52" height="116" fill="var(--bg)" stroke="#0f766e" stroke-width="2"/><text transform="translate(${x+6} 162) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
- <rect x="30" y="224" width="360" height="22" fill="#0f766e"/>
- ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<text x="${x}" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">leis ${n}</text>`).join('')}
- <rect x="18" y="246" width="384" height="14" fill="#0b5a54"/>
+ <polygon points="30,84 210,20 390,84" fill="var(--k)"/>
+ <text x="210" y="72" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="22" fill="var(--on)">33 leis</text>
+ <rect x="40" y="84" width="340" height="16" fill="var(--kt)"/>
+ ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<g><rect x="${x-26}" y="104" width="52" height="116" fill="var(--bg)" stroke="var(--kt)" stroke-width="2"/><text transform="translate(${x+6} 162) rotate(-90)" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">${t}</text></g>`).join('')}
+ <rect x="30" y="224" width="360" height="22" fill="var(--k)"/>
+ ${[["O Eu",90,"1–9"],["A História",170,"10–18"],["A Filosofia",250,"19–27"],["A Equipa",330,"28–33"]].map(([t,x,n])=>`<text x="${x}" y="240" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="12" font-weight="700" fill="var(--on)">leis ${n}</text>`).join('')}
+ <rect x="18" y="246" width="384" height="14" fill="var(--kt)"/>
 </svg>`;
 
+// n: nome curto na barra · h: altura da lombada (%) · c: cores · m: marca SVG 28x28 na lombada
 const books=[
-{id:"leis-do-poder",k:"var(--g)",t:"As 48 Leis do Poder",a:"Robert Greene · 1998",f:"Poder",
+{id:"leis-do-poder",n:"48 Leis do Poder",h:100,c:["light-dark(#1e1e1e,#ece9e2)", "light-dark(#fff,#1e1e1e)", "#1e1e1e", "#ece9e2"],m:'<path d="M3 9h22M3 19h22"/>',
+ t:"As 48 Leis do Poder",a:"Robert Greene · 1998",f:"Poder",
  lead:"Um manual de como o poder funciona de facto, e não de como devia funcionar. Robert Greene junta três mil anos de história, de cortes reais e generais a artistas e vigaristas, e tira delas 48 regras. Algumas são observações lúcidas sobre a natureza humana; outras são manipulação pura.",
  sum:["O livro parte de uma ideia desconfortável: o jogo do poder está sempre a acontecer à nossa volta, quer queiramos quer não. Quem finge que ele não existe não fica de fora, fica apenas em desvantagem. Greene propõe estudá-lo como um estratega estuda a guerra, sem moralismos.",
   "Cada uma das 48 leis segue a mesma estrutura: o enunciado, uma história em que alguém violou a lei e pagou caro, outra em que alguém a seguiu e ganhou, a interpretação e, no fim, uma secção chamada «Inversão», que explica quando a lei não se aplica ou se volta contra quem a usa. As histórias vêm de Luís XIV, Talleyrand, Bismarck, Sun Tzu, Maquiavel, P. T. Barnum e muitos outros.",
@@ -350,17 +339,17 @@ const books=[
   "O livro tem um lado escuro assumido. Leis como esconder as intenções, usar os outros para o trabalho sujo ou esmagar o inimigo por completo descrevem táticas que funcionam a curto prazo mas destroem a confiança. Por isso vale a pena lê-lo de duas formas: como guia para usar o que é saudável e como manual de defesa, para reconhecer quando alguém usa o resto contra nós.",
   "Lido assim, serve sobretudo para perceber o comportamento de chefias, colegas, concorrentes e negociadores, e para evitar erros ingénuos: ofuscar quem está acima, falar demais, discutir em vez de demonstrar ou dar tudo de graça."],
  fig:greeneTemas,cap:"As 48 leis repetem quatro temas. Quem se lembrar só disto já tem o essencial do livro.",
- extra:`<h3 style="margin-top:36px">As 48 leis num relance</h3>
- <p class="cap" style="margin-bottom:10px">Toca num número para ler a lei. As cores dizem o que fazer com ela.</p>
+ extra:`<h2>As 48 leis num relance</h2>
+ <p class="cap">Toca num número para ler a lei. As cores dizem o que fazer com ela.</p>
  <div class="filt" role="group" aria-label="Filtrar leis">
   <button id="f-all" data-f="all" aria-pressed="true">Todas</button>
-  <button id="f-u" data-f="u" aria-pressed="false"><i style="background:var(--gold)"></i>Úteis</button>
-  <button id="f-n" data-f="n" aria-pressed="false"><i style="background:light-dark(#d8d1ca,#4a403a)"></i>Neutras</button>
-  <button id="f-m" data-f="m" aria-pressed="false"><i style="background:var(--bad)"></i>Manipulação, evitar</button>
+  <button id="f-u" data-f="u" aria-pressed="false"><i class="u"></i>Úteis</button>
+  <button id="f-n" data-f="n" aria-pressed="false"><i class="n"></i>Neutras</button>
+  <button id="f-m" data-f="m" aria-pressed="false"><i class="m"></i>Manipulação, evitar</button>
  </div>
- <div class="grid2" style="margin-top:14px">
+ <div class="pair">
   <div class="laws" id="laws"></div>
-  <div class="fig"><div class="law" id="law" aria-live="polite"></div></div>
+  <div class="law" id="law" aria-live="polite"></div>
  </div>`,
  pts:[
   ["Diz sempre menos do que o necessário (Lei 4)","Quem fala muito revela as intenções, comete erros e parece menos seguro.","Numa reunião, fazer a proposta em poucas frases e deixar o silêncio trabalhar."],
@@ -373,7 +362,8 @@ const books=[
  notes:["Lê a secção «Inversão» no fim de cada lei: muitas vezes é a parte mais sensata do capítulo.","Usa o livro como lente: depois de uma reunião difícil, pergunta que leis estavam em jogo.","Escolhe uma lei saudável por semana e repara onde ela aparece no dia a dia."],
  warn:"O ponto cego do livro: trata quase todas as relações como um jogo em que um ganha e o outro perde. Em relações longas, com clientes, equipas ou sócios, a confiança vale mais do que qualquer tática, e as leis de manipulação (3, 7, 12, 14, 21, 26, 27 e 39) acabam por sair caras."},
 
-{id:"carnegie",k:"var(--c)",t:"Como Fazer Amigos e Influenciar Pessoas",a:"Dale Carnegie · 1936",f:"Relações",
+{id:"carnegie",n:"Fazer Amigos",h:92,c:["#f2a93b", "#191919", "#8a5200", "#f2a93b"],m:'<circle cx="14" cy="14" r="10"/>',
+ t:"Como Fazer Amigos e Influenciar Pessoas",a:"Dale Carnegie · 1936",f:"Relações",
  lead:"Um dos livros mais vendidos de sempre e o lado oposto das 48 Leis: conquistar pessoas de forma genuína, sem jogos. A tese de Dale Carnegie é simples: as pessoas não se movem pela lógica, movem-se pelo que sentem. Quem faz os outros sentirem-se importantes e ouvidos ganha a sua confiança e boa vontade.",
  sum:["Carnegie dava cursos de comunicação a adultos em Nova Iorque e escreveu o livro a partir de anos de observação e de histórias reais de alunos, empresários e figuras históricas como Lincoln e Roosevelt. O tom é prático: cada capítulo termina com um princípio que se pode aplicar no dia seguinte.",
   "A primeira parte trata das técnicas fundamentais para lidar com pessoas: não criticar, não condenar e não se queixar; dar apreço honesto e sincero; e despertar no outro um desejo forte, falando do que ele quer e não do que nós queremos.",
@@ -392,15 +382,16 @@ const books=[
  ],
  notes:["Escolhe um princípio por semana e aplica-o de propósito em situações reais.","No fim de cada semana, escreve o que correu bem e o que correu mal.","É uma boa base antes de livros de negociação e persuasão, como os de Chris Voss e Robert Cialdini."]},
 
-{id:"voss",k:"var(--v)",t:"Never Split the Difference",a:"Chris Voss · 2016",f:"Negociação",
+{id:"voss",n:"Never Split the Difference",h:95,c:["#1d5c96", "#fff", "#1d5c96", "#86bdea"],m:'<path d="M2 9h24M2 19h15"/>',
+ t:"Never Split the Difference",a:"Chris Voss · 2016",f:"Negociação",
  lead:"Escrito por um antigo negociador de reféns do FBI. As pessoas decidem pela emoção, por isso negociar bem é sobretudo ouvir e fazer o outro sentir-se compreendido, e não argumentar melhor. E «dividir a diferença» (cada um cede metade) quase sempre deixa os dois a perder.",
  sum:["Voss começa por pôr em causa a negociação clássica ensinada nas escolas de gestão, que trata as pessoas como seres racionais. Inspirado no trabalho de Daniel Kahneman sobre o pensamento rápido e emocional, defende que as técnicas usadas em sequestros funcionam também em salários, contratos e conversas do dia a dia.",
   "O ponto de partida é a escuta tática: abrandar, usar uma voz calma e grave (a «voz de locutor de rádio da noite») e concentrar toda a atenção no outro. As ferramentas principais são o espelho (repetir as últimas palavras), o rótulo (dar nome à emoção do outro: «parece que…») e a auditoria das acusações (dizer logo à partida as coisas más que o outro pode estar a pensar de nós).",
   "Para Voss, o «não» é o início da negociação, não o fim: dá segurança ao outro e mostra o que realmente o preocupa. Mais valioso ainda é ouvir «isso mesmo», sinal de que o outro se sente compreendido, ao contrário de «tem razão», que muitas vezes só quer dizer «deixe-me em paz».",
   "Para mudar a perceção do outro, usam-se perguntas calibradas, que começam por «como» ou «o quê» e põem o outro a resolver o nosso problema. O livro ensina ainda a garantir a execução (um «sim» não vale nada se ninguém o cumprir), a regatear com o método Ackerman e a procurar os «cisnes negros»: informações escondidas que mudam a negociação."],
  fig:vossFluxo,cap:"A ferramenta mais simples do livro: repetir as últimas palavras do outro, em tom de pergunta. Muitas vezes descobre-se que a data real é outra.",
- extra:`<h3 style="margin-top:36px">A caixa de ferramentas, pela ordem de uma conversa</h3>
- <ol class="steps" style="--k:var(--v)">
+ extra:`<h2>A caixa de ferramentas, pela ordem de uma conversa</h2>
+ <ol class="steps">
   <li><b>Espelhar</b><span>Repetir 1 a 3 palavras do outro.</span></li>
   <li><b>Rotular</b><span>«Parece que já teve más experiências com fornecedores.»</span></li>
   <li><b>Perguntas calibradas</b><span>«Como é que eu explico isto ao meu cliente?»</span></li>
@@ -408,9 +399,9 @@ const books=[
   <li><b>«Isso mesmo»</b><span>Resumir tão bem a posição do outro que ele o diz.</span></li>
   <li><b>Ackerman</b><span>Para fechar preços.</span></li>
  </ol>
- <div class="grid2" style="margin-top:28px">
+ <div class="pair">
   <div><h3>O método Ackerman</h3><p>Para quando se compra. Define-se o preço-alvo e sobe-se em passos cada vez mais pequenos. Os passos a encolher dizem ao outro que se está a chegar ao limite. A última oferta é um número «quebrado» (por exemplo 9 870 €, e não 10 000 €), que parece calculado ao cêntimo.</p><p class="cap">Do lado de quem vende, o livro ensina o contrário: ancorar alto e não ceder à pressa.</p></div>
-  <div class="fig" style="--k:var(--v)"><div class="bars">
+  <div><div class="bars">
    <div class="bar"><span>1.ª oferta</span><div style="width:65%">65%</div></div>
    <div class="bar"><span>2.ª oferta</span><div style="width:85%">85%</div></div>
    <div class="bar"><span>3.ª oferta</span><div style="width:95%">95%</div></div>
@@ -427,7 +418,8 @@ const books=[
  ],
  notes:["Pratica o espelho e o rótulo em conversas de baixo risco antes de os usares numa negociação importante.","Antes de negociar, prepara uma folha com o objetivo, o resumo da situação, os rótulos e as perguntas calibradas.","Faz a ponte entre criar relação (Carnegie) e persuadir (Cialdini)."]},
 
-{id:"cialdini",k:"var(--ci)",t:"Influence",a:"Robert Cialdini · 1984, edição revista 2021",f:"Persuasão",
+{id:"cialdini",n:"Influence",h:80,c:["#c9abe2", "#191919", "#71409a", "#c9abe2"],m:'<path d="M14 3l10 6v10l-10 6-10-6V9z"/>',
+ t:"Influence",a:"Robert Cialdini · 1984, edição revista 2021",f:"Persuasão",
  lead:"Os atalhos mentais que nos fazem dizer «sim» quase sem pensar. Cialdini identifica sete princípios que funcionam em quase todas as culturas. Servem para persuadir de forma honesta e para reconhecer quando alguém os usa contra nós.",
  sum:["Robert Cialdini é psicólogo social. Para escrever o livro, passou três anos infiltrado entre vendedores de automóveis, angariadores de fundos, agências de publicidade e outros «profissionais da persuasão», para perceber o que faz as pessoas dizerem «sim». A edição revista de 2021 acrescentou um sétimo princípio, a unidade.",
   "A ideia de base é que, num mundo com informação a mais, usamos atalhos mentais. Em vez de analisar cada decisão, reagimos a sinais simples: é raro, toda a gente faz, quem diz é especialista. Estes atalhos quase sempre nos servem bem, e é precisamente por isso que podem ser explorados.",
@@ -446,7 +438,8 @@ const books=[
  notes:["Três formas de estudar: um princípio por semana com um exercício; analisar anúncios e propostas à procura dos sete; ou preparar uma apresentação que os use de forma honesta.","Para te defenderes: quando sentires vontade de dizer «sim» depressa, pergunta qual dos princípios está a ser usado e se a oferta faria sentido sem ele."],
  warn:"A regra ética do Cialdini: usar só princípios que já são verdade. Prova social real, escassez real, autoridade real. Inventá-los resulta uma vez e depois destrói a confiança."},
 
-{id:"hormozi",k:"var(--ho)",t:"$100M Offers",a:"Alex Hormozi · 2021",f:"Negócio",
+{id:"hormozi",n:"$100M Offers",h:91,c:["#1f6b45", "#fff", "#1f6b45", "#7fcba3"],m:'<circle cx="14" cy="14" r="11"/><path d="M14 8v12"/>',
+ t:"$100M Offers",a:"Alex Hormozi · 2021",f:"Negócio",
  lead:"Como criar uma oferta tão boa que o cliente se sente parvo a dizer que não. Para Hormozi, a maioria dos negócios não tem um problema de marketing, tem um problema de oferta: vende o mesmo que todos, compete no preço e trabalha muito para ganhar pouco. A saída é aumentar o valor, não baixar o preço.",
  sum:["Alex Hormozi montou e vendeu várias empresas, a começar por uma cadeia de ginásios. Este é o primeiro livro da sua série sobre como fazer crescer um negócio e foca-se numa só coisa: a oferta, ou seja, o que se vende, a quem, a que preço e em que condições.",
   "A primeira parte é sobre preço. Competir no preço é uma corrida para o fundo. Em vez disso, Hormozi propõe escolher um «mercado com fome», com dor forte, dinheiro para pagar, fácil de alcançar e a crescer, e cobrar caro, porque o preço alto permite servir melhor, atrai clientes mais empenhados e dá margem para investir.",
@@ -454,7 +447,7 @@ const books=[
   "A partir daí, o livro ensina a montar uma «Grand Slam Offer»: listar todos os problemas que o cliente vai encontrar, transformar cada um numa solução, escolher a forma de entregar cada solução e cortar o que custa muito e vale pouco.",
   "A última parte trata dos reforços da oferta: escassez e urgência (reais), bónus que resolvem o problema seguinte, garantias que tiram o risco ao cliente e um nome que comunica o resultado."],
  fig:hoValor,cap:"A equação do valor. Para valer mais, sobe o que está em cima e baixa o que está em baixo. O preço não entra na equação.",
- extra:`<h3 style="margin-top:36px">Como montar a oferta, em 5 passos</h3>
+ extra:`<h2>Como montar a oferta, em 5 passos</h2>
  <ol class="steps">
   <li><b>1. Resultado sonhado</b><span>O que o cliente quer mesmo? Não é «um software», é fechar o mês sem horas extra.</span></li>
   <li><b>2. Lista de problemas</b><span>Tudo o que o impede: falta de tempo, medo de mudar, dados espalhados, a equipa não aderir.</span></li>
@@ -473,17 +466,18 @@ const books=[
  notes:["Escreve a equação do valor de um produto ou serviço que conheças: o que pode subir em cima e o que pode descer em baixo?","Faz a lista de todos os problemas que um cliente enfrenta antes, durante e depois de comprar. Cada um é uma oportunidade para acrescentar valor.","Combina bem com The Lean Startup: Hormozi diz como montar a oferta, Ries diz como testá-la."],
  warn:"O estilo de Hormozi é agressivo e pensado para o mercado americano. Em mercados pequenos, onde toda a gente se conhece, convém prometer só o que se consegue medir e cumprir."},
 
-{id:"lean-startup",k:"var(--ls)",t:"The Lean Startup",a:"Eric Ries · 2011",f:"Negócio",
+{id:"lean-startup",n:"The Lean Startup",h:84,c:["#a3cbec", "#191919", "#2a628f", "#a3cbec"],m:'<path d="M24 14a10 10 0 1 1-10-10"/>',
+ t:"The Lean Startup",a:"Eric Ries · 2011",f:"Negócio",
  lead:"Como criar um produto novo sem gastar meses a construir uma coisa que ninguém quer. Eric Ries trata cada ideia como uma hipótese: constrói-se a versão mais pequena possível, mede-se o que os clientes fazem (e não o que dizem) e aprende-se. Depois decide-se se se continua ou se se muda de rumo.",
  sum:["Ries escreveu o livro a partir das falhas e sucessos das suas próprias startups e de métodos da produção «lean» da Toyota. A definição dele de startup é larga: qualquer organização que tenta criar um produto novo em condições de grande incerteza, seja uma empresa de garagem ou uma equipa dentro de uma multinacional.",
   "A primeira parte, «Visão», defende que o verdadeiro progresso de uma startup não se mede em código escrito nem em dinheiro gasto, mas em aprendizagem validada: o que se ficou a saber sobre os clientes, com provas. Cada ideia do plano de negócio é uma hipótese, e as duas mais importantes são a hipótese de valor (os clientes ganham alguma coisa?) e a hipótese de crescimento (como chegam novos clientes?).",
   "A segunda parte, «Conduzir», apresenta o ciclo construir, medir, aprender. Constrói-se um produto mínimo viável (MVP), a versão mais simples que permite testar uma hipótese. Mede-se com «contabilidade de inovação», usando métricas que contam em vez de métricas de vaidade. E decide-se se a estratégia se mantém ou se muda de direção: o famoso pivô.",
   "A terceira parte, «Acelerar», mostra como manter a velocidade à medida que a empresa cresce: trabalhar em lotes pequenos, perceber qual é o motor de crescimento (retenção, viral ou pago), usar os «5 porquês» para encontrar a causa de cada problema e proteger as equipas de inovação dentro de organizações grandes."],
  fig:lsCiclo,cap:"Construir, medir, aprender. O que conta é a rapidez com que se dá a volta ao ciclo, não o tamanho do que se constrói.",
- extra:`<h3 style="margin-top:36px">Métricas: as que enganam e as que contam</h3>
- <div class="grid2" style="margin-top:14px">
-  <div class="fig" style="border-top:4px solid var(--bad)"><b>De vaidade</b><p class="cap" style="margin-top:2px">Sobem quase sempre e não dizem se o negócio funciona.</p><ul style="margin:0;padding-left:20px"><li>Visitas ao site</li><li>Número total de registos</li><li>Downloads da aplicação</li><li>Gostos nas redes sociais</li></ul></div>
-  <div class="fig" style="border-top:4px solid var(--ls)"><b>As que contam</b><p class="cap" style="margin-top:2px">Mostram se os clientes ganham alguma coisa e ficam.</p><ul style="margin:0;padding-left:20px"><li>Quantos clientes usam o produto todas as semanas</li><li>Quantos renovam, e quantos cancelam</li><li>Quantos experimentam e passam a pagar</li><li>Resultados por grupo de clientes (coortes), mês a mês</li></ul></div>
+ extra:`<h2>Métricas: as que enganam e as que contam</h2>
+ <div class="pair">
+  <div><h3>De vaidade</h3><p class="cap">Sobem quase sempre e não dizem se o negócio funciona.</p><ul class="list"><li>Visitas ao site</li><li>Número total de registos</li><li>Downloads da aplicação</li><li>Gostos nas redes sociais</li></ul></div>
+  <div><h3>As que contam</h3><p class="cap">Mostram se os clientes ganham alguma coisa e ficam.</p><ul class="list"><li>Quantos clientes usam o produto todas as semanas</li><li>Quantos renovam, e quantos cancelam</li><li>Quantos experimentam e passam a pagar</li><li>Resultados por grupo de clientes (coortes), mês a mês</li></ul></div>
  </div>`,
  pts:[
   ["Produto mínimo viável (MVP)","A versão mais pequena que permite aprender com clientes reais. Não é um produto mau, é um teste.","A primeira «versão» da Dropbox foi um vídeo a mostrar como o produto ia funcionar. A lista de interessados validou a ideia antes de o produto existir."],
@@ -496,7 +490,8 @@ const books=[
  ],
  notes:["Antes de construir, escreve as hipóteses de valor e de crescimento e pensa na forma mais barata de as testar.","Define com antecedência que números te fariam pivotar, para não decidir com o coração.","Combina com $100M Offers: primeiro testar a oferta, depois afiná-la."]},
 
-{id:"habitos-atomicos",k:"var(--ha)",t:"Hábitos Atómicos",a:"James Clear · 2018",f:"Hábitos",
+{id:"habitos-atomicos",n:"Hábitos Atómicos",h:97,c:["#c92f24", "#fff", "#c02a20", "#ff9185"],m:'<path d="M5 25v-7M14 25V12M23 25V3"/>',
+ t:"Hábitos Atómicos",a:"James Clear · 2018",f:"Hábitos",
  lead:"Pequenas mudanças, repetidas todos os dias, dão resultados enormes com o tempo. James Clear explica que não falhamos por falta de força de vontade: falhamos porque o sistema à nossa volta está mal montado. Em vez de metas, constroem-se sistemas. Em vez de «quero fazer», pensa-se «sou o tipo de pessoa que faz».",
  sum:["Clear começa pela própria história: um acidente grave no liceu obrigou-o a reconstruir a vida aos poucos, e foi aí que percebeu o poder dos pequenos hábitos. O livro junta psicologia, neurociência e exemplos do desporto e dos negócios, como a equipa britânica de ciclismo que passou a ganhar tudo ao melhorar 1% em centenas de pormenores.",
   "A primeira ideia é que os hábitos são os juros compostos do desenvolvimento pessoal. Melhorar 1% por dia parece não mudar nada durante muito tempo, até que os resultados aparecem de uma vez. Clear chama a esta fase o «planalto do potencial latente», e é aí que a maioria desiste.",
@@ -504,7 +499,7 @@ const books=[
   "O núcleo do livro é o ciclo do hábito (sinal, desejo, resposta, recompensa) e as quatro leis que dele derivam: torná-lo óbvio, atraente, fácil e satisfatório. Para largar um mau hábito, as leis invertem-se: torná-lo invisível, pouco atraente, difícil e insatisfatório.",
   "A parte final trata de como passar de bom a excelente: escolher hábitos que encaixam nas próprias aptidões, manter a dificuldade no ponto certo para não aborrecer e rever os hábitos de tempos a tempos para não cair em piloto automático."],
  fig:haCurva,cap:"1% melhor por dia dá 37 vezes melhor ao fim de um ano. No início a curva fica abaixo do que se espera e parece que nada muda. É aí que a maioria desiste.",
- extra:`<h3 style="margin-top:36px">As 4 leis para criar um hábito (e o inverso para largar um)</h3>
+ extra:`<h2>As 4 leis para criar um hábito (e o inverso para largar um)</h2>
  <ol class="steps">
   <li><b>1. Torna-o óbvio</b><span>Pôr o sinal à vista. Para largar: escondê-lo.</span></li>
   <li><b>2. Torna-o atraente</b><span>Juntá-lo a algo de que se gosta. Para largar: lembrar o que custa.</span></li>
@@ -521,7 +516,8 @@ const books=[
  ],
  notes:["Escolhe um só hábito, escreve a frase «depois de ___, vou ___» e marca no calendário cada dia que cumpres.","Para um mau hábito, aplica as leis ao contrário: o que podes esconder, dificultar ou tornar desagradável?","As quatro leis também servem para desenhar produtos e serviços que as pessoas usam todos os dias."]},
 
-{id:"diario-ceo",k:"var(--dc)",t:"Diário de um CEO",a:"Steven Bartlett · 2023",f:"Vida e negócio",
+{id:"diario-ceo",n:"Diário de um CEO",h:90,c:["#f3c6bd", "#191919", "#9c4433", "#f3c6bd"],m:'<path d="M4 4h7v7H4zM17 4h7v7h-7zM4 17h7v7H4zM17 17h7v7h-7z"/>',
+ t:"Diário de um CEO",a:"Steven Bartlett · 2023",f:"Vida e negócio",
  lead:"Steven Bartlett, empreendedor e criador do podcast The Diary of a CEO, juntou em 33 leis o que aprendeu a montar empresas e a entrevistar algumas das pessoas mais bem-sucedidas do mundo. As leis estão organizadas em quatro pilares e cada uma é curta, com uma história e estudos de psicologia por trás.",
  sum:["Bartlett deixou a universidade, fundou ainda muito novo a agência de marketing Social Chain e mais tarde tornou-se investidor no programa Dragons' Den, no Reino Unido. O livro mistura a sua experiência com o que ouviu de convidados do podcast.",
   "O primeiro pilar, «O Eu», é sobre a própria pessoa: encher os cinco baldes do potencial pela ordem certa, aprender ensinando, mudar crenças com provas e não com argumentos, construir a história que contamos sobre nós com escolhas difíceis, substituir os maus hábitos em vez de os combater e tratar a saúde como a base de tudo.",
@@ -529,8 +525,8 @@ const books=[
   "O terceiro pilar, «A Filosofia», é sobre a forma de pensar: ganhar no 1% dos pormenores, falhar mais e mais depressa do que a concorrência, não ter um plano B que tire força ao plano A, encarar as verdades desconfortáveis, ver a pressão como um privilégio, fazer um pré-mortem e entender a disciplina como uma equação.",
   "O quarto pilar, «A Equipa», é sobre construir equipas: perguntar «quem?» em vez de «como?», criar uma cultura forte (quase de culto) no início, avaliar cada pessoa pelo que faz à fasquia, dar sensação de progresso todos os dias e adaptar a liderança a cada pessoa. A última lei lembra que a aprendizagem nunca acaba."],
  fig:dcTemplo,cap:"As 33 leis em quatro pilares. O livro começa pelo eu: sem a própria pessoa em ordem, o resto não aguenta.",
- extra:`<h3 style="margin-top:36px">Os 5 baldes, por esta ordem (lei 1)</h3>
- <p class="cap" style="margin-bottom:10px">Cada balde ajuda a encher o seguinte. Quem salta para a reputação sem conhecimento nem competências fica sem nada por trás.</p>
+ extra:`<h2>Os 5 baldes, por esta ordem (lei 1)</h2>
+ <p class="cap">Cada balde ajuda a encher o seguinte. Quem salta para a reputação sem conhecimento nem competências fica sem nada por trás.</p>
  <ol class="steps">
   <li><b>1. Conhecimento</b><span>Ler, estudar, perguntar a quem sabe.</span></li>
   <li><b>2. Competências</b><span>Pôr o conhecimento em prática até saber fazer.</span></li>
@@ -551,39 +547,45 @@ const books=[
  notes:["Lê-se bem uma lei por dia: são 33 capítulos curtos.","Funciona como revisão de outros livros desta biblioteca: há leis que repetem Hábitos Atómicos (1% e hábitos), The Lean Startup (falhar depressa), Influence e $100M Offers (preço com três opções).","Em cada lei, pergunta onde é que já a viste acontecer, a ti ou a alguém que conheces."]}
 ];
 
-document.getElementById('livros').innerHTML=books.map((b,i)=>`
-<section class="band book" id="${b.id}" style="--k:${b.k}" hidden>
- <div class="in">
-  <div class="head">
-   <div class="spine" style="background:${b.k}"></div>
+// cores: [fundo, texto sobre o fundo, destaque no tema claro, destaque no tema escuro]
+const vars=b=>`--k:${b.c[0]};--on:${b.c[1]};--kt:light-dark(${b.c[2]},${b.c[3]});--h:${b.h}%`;
+const $=id=>document.getElementById(id);
+const POR_PRATELEIRA=9;
+
+// a estante, o catálogo e a barra nascem do array books
+for(let i=0;i<books.length;i+=POR_PRATELEIRA)$('estante').insertAdjacentHTML('beforeend',
+ `<div class="shelf"><div class="in">${books.slice(i,i+POR_PRATELEIRA).map(b=>`<a class="sp" href="#${b.id}" style="${vars(b)}"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">${b.m}</svg><b>${b.t}</b><span>${b.a.split(' · ')[0]}</span></a>`).join('')}</div></div>`);
+$('cat').innerHTML=books.map(b=>`<li><a href="#${b.id}" style="${vars(b)}"><span class="th"><i></i>${b.f}</span><span><b>${b.t}</b><span class="who">${b.a}</span></span><span class="d">${b.lead.split(/(?<=\.) /)[0]}</span></a></li>`).join('');
+
+$('livros').innerHTML=books.map((b,i)=>{const p=books[i-1],s=books[i+1];return `
+<article class="book" id="${b.id}" style="${vars(b)}" hidden>
+ <header class="cover band"><div class="in">
+  <div><p class="th">${b.f}</p><h1 tabindex="-1">${b.t}</h1><p class="who">${b.a}</p></div>
+  <p class="lead">${b.lead}</p>
+ </div></header>
+ <div class="band block"><div class="in">
+  <div class="read">
+   <section><h2>O livro em resumo</h2><div class="sum">${b.sum.map(x=>`<p>${x}</p>`).join('')}</div></section>
    <div>
-    <span class="tag" style="background:${b.k}">${b.f}</span>
-    <h2>${b.t}</h2>
-    <p class="meta">${b.a}</p>
-    <p class="lead">${b.lead}</p>
+    <figure class="fig">${b.fig}<figcaption>${b.cap}</figcaption></figure>
+    <section class="do"><h2>Para pôr em prática</h2><ul>${b.notes.map(n=>`<li>${n}</li>`).join('')}</ul></section>
    </div>
   </div>
-  ${b.sum?`<h3>O livro em resumo</h3><div class="sum">${b.sum.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
-  <div class="grid2">
-   <figure class="fig">${b.fig}<figcaption>${b.cap}</figcaption></figure>
-   <div class="notes"><h3>Para pôr em prática</h3><ul>${b.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>
-  </div>
-  ${b.extra||''}
-  <h3 style="margin-top:36px">Pontos-chave</h3>
-  <div class="pts">${b.pts.map(p=>pt(...p)).join('')}</div>
-  ${b.plan?`<h3>Plano de treino de 8 semanas</h3><div class="plan fig">${b.plan.map(([w,d])=>`<div><b>${w}</b>${d}</div>`).join('')}</div>`:''}
-  ${b.warn?`<p class="warn"><b>Atenção.</b> ${b.warn}</p>`:''}
-  <div class="pager">${books[i-1]?`<a href="#${books[i-1].id}">← ${books[i-1].t}</a>`:'<span></span>'}<a class="mid" href="#inicio">Voltar à estante</a>${books[i+1]?`<a href="#${books[i+1].id}">${books[i+1].t} →</a>`:'<span></span>'}</div>
- </div>
-</section>`).join('');
+  ${b.extra?`<section class="sec">${b.extra}</section>`:''}
+  <section class="sec"><h2>Pontos-chave</h2><div class="pts">${b.pts.map(x=>pt(...x)).join('')}</div></section>
+  ${b.plan?`<section class="sec"><h2>Plano de treino de 8 semanas</h2><div class="plan">${b.plan.map(([w,d])=>`<div><b>${w}</b>${d}</div>`).join('')}</div></section>`:''}
+  ${b.warn?`<p class="warn"><b>Atenção</b><span>${b.warn}</span></p>`:''}
+ </div></div>
+ <nav class="pager" aria-label="Outros livros">${p?`<a href="#${p.id}" style="${vars(p)}"><span>← Livro anterior</span><b>${p.t}</b></a>`:''}${s?`<a href="#${s.id}" style="${vars(s)}"><span>Livro seguinte →</span><b>${s.t}</b></a>`:''}</nav>
+</article>`}).join('');
 
-const box=document.getElementById('laws'),out=document.getElementById('law');
+const box=$('laws'),out=$('law');
 const lbl={u:"Útil",n:"Neutra",m:"Manipulação, evitar tal como está escrita"};
 box.innerHTML=laws.map((l,i)=>`<button type="button" class="${l[2]}" id="lei-${i+1}" aria-pressed="false" aria-label="Lei ${i+1}: ${l[0]}">${i+1}</button>`).join('');
 function show(i){
  const l=laws[i];
  box.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- out.innerHTML=`<span class="tag" style="background:${l[2]==='u'?'#a87405':l[2]==='m'?'var(--bad)':'#6b615a'}">Lei ${i+1} · ${lbl[l[2]]}</span><b>${l[0]}</b>${l[1]?`<p>${l[1]}</p>`:''}${l[3]?`<p><strong>Na prática:</strong> ${l[3]}</p>`:''}`;
+ out.innerHTML=`<div class="kind"><i class="${l[2]}"></i>Lei ${i+1}: ${lbl[l[2]].toLowerCase()}</div><h3>${l[0]}</h3>${l[1]?`<p>${l[1]}</p>`:''}${l[3]?`<p><strong>Na prática:</strong> ${l[3]}</p>`:''}`;
 }
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...box.children].indexOf(b))});
 document.querySelectorAll('.filt button').forEach(f=>f.addEventListener('click',()=>{
@@ -594,15 +596,17 @@ document.querySelectorAll('.filt button').forEach(f=>f.addEventListener('click',
 show(12);
 
 // cada livro é uma página: o endereço (#id) decide o que se vê
-const hero=document.getElementById('inicio'),foot=document.getElementById('acrescentar');
-function route(){
+function route(e){
  const id=decodeURIComponent(location.hash.slice(1)),b=books.find(x=>x.id===id);
- hero.hidden=foot.hidden=!!b;
- document.querySelectorAll('.book').forEach(s=>s.hidden=!b||s.id!==id);
- document.querySelectorAll('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h===(b?id:'inicio'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('inicio').hidden=$('acrescentar').hidden=!!b;
+ document.body.classList.toggle('on-book',!!b);
+ document.querySelectorAll('.book').forEach(s=>s.hidden=s.id!==id);
+ $('links').innerHTML=b?books.map(x=>`<a href="#${x.id}"${x===b?' aria-current="page"':''}>${x.n}</a>`).join(''):'<a href="#catalogo">Catálogo</a><a href="#acrescentar">Sobre</a>';
  document.title=b?b.t+' · A minha biblioteca':'A minha biblioteca';
- if(id==='acrescentar')foot.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
- const cur=document.querySelector('nav a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+ const alvo=!b&&id&&id!=='inicio'&&$(id);
+ if(alvo)alvo.scrollIntoView();
+ else{scrollTo(0,0);if(e)(b?$(id):$('inicio')).querySelector('h1').focus({preventScroll:true})}
+ const cur=$('links').querySelector('[aria-current]');if(cur)$('links').scrollLeft=cur.offsetLeft-$('links').offsetLeft-20;
 }
 addEventListener('hashchange',route);route();
 }
