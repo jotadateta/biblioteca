@@ -292,6 +292,14 @@ const hoValor=`<svg viewBox="0 0 420 232" role="img" aria-label="A equação do 
  <text x="276" y="188" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="24" fill="var(--mut)">×</text>
 </svg>`;
 
+const hlQuatro=`<svg viewBox="0 0 420 318" role="img" aria-label="As quatro formas de divulgar: contactar conhecidos, publicar conteúdo, contactar desconhecidos e pagar anúncios">
+ <g font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">
+  <text x="131" y="18">Uma pessoa de cada vez</text><text x="325" y="18">Muitas de uma vez</text>
+  <text transform="translate(18 98) rotate(-90)">Já te conhecem</text><text transform="translate(18 244) rotate(-90)">Não te conhecem</text>
+ </g>
+ ${[["Contactar","conhecidos","mensagens e chamadas",36,32,1],["Publicar","conteúdo","textos, vídeos, áudio",230,32,1],["Contactar","desconhecidos","lista, mensagem, insistir",36,178,0],["Pagar","anúncios","alcance em troca de dinheiro",230,178,0]].map(([a,b,s,x,y,k],i)=>`<g font-family="Schibsted Grotesk,sans-serif" fill="${k?'var(--on)':'var(--ink)'}"><rect x="${x}" y="${y}" width="190" height="136" fill="${k?'var(--k)':'var(--bg)'}" stroke="var(--kt)" stroke-width="2"/><text x="${x+14}" y="${y+28}" font-size="14" font-weight="700">${i+1}</text><text x="${x+14}" y="${y+66}" font-size="20" font-weight="700">${a}</text><text x="${x+14}" y="${y+90}" font-size="20" font-weight="700">${b}</text><text x="${x+14}" y="${y+118}" font-size="12.5">${s}</text></g>`).join('')}
+</svg>`;
+
 const lsCiclo=`<svg viewBox="0 0 420 330" role="img" aria-label="O ciclo construir, medir, aprender">
  <defs><marker id="ahls" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kt)"/></marker></defs>
  <path d="M258 88 Q330 120 338 196" fill="none" stroke="var(--kt)" stroke-width="4" marker-end="url(#ahls)"/>
@@ -465,6 +473,34 @@ const books=[
  ],
  notes:["Escreve a equação do valor de um produto ou serviço que conheças: o que pode subir em cima e o que pode descer em baixo?","Faz a lista de todos os problemas que um cliente enfrenta antes, durante e depois de comprar. Cada um é uma oportunidade para acrescentar valor.","Combina bem com The Lean Startup: Hormozi diz como montar a oferta, Ries diz como testá-la."],
  warn:"O estilo de Hormozi é agressivo e pensado para o mercado americano. Em mercados pequenos, onde toda a gente se conhece, convém prometer só o que se consegue medir e cumprir."},
+
+{id:"hormozi-leads",n:"$100M Leads",h:87,c:["#bfd973", "#191919", "#506b12", "#bfd973"],m:'<path d="M4 4v9a10 10 0 0 0 20 0V4M4 9h6M18 9h6"/>',
+ t:"$100M Leads",a:"Alex Hormozi · 2023",f:"Marketing",
+ lead:"Como levar desconhecidos a interessarem-se pelo que se vende. Depois de tratar da oferta em $100M Offers, Hormozi trata do passo seguinte: ter pessoas suficientes a quem a mostrar. Reduz toda a divulgação a quatro atividades e defende que quase todos falham por fazerem pouco, e não por fazerem mal.",
+ sum:["O livro começa por uma distinção. Um «lead» é qualquer pessoa que se consegue contactar; um lead interessado é alguém que já mostrou vontade de saber mais, porque respondeu, pediu informação ou deixou o contacto. Uma lista de nomes vale pouco. O que faz crescer um negócio são os interessados, e o livro inteiro é sobre como os conseguir.",
+  "Para transformar uns nos outros, Hormozi recorre a uma boa oferta ou a um «lead magnet», um íman de contactos: algo gratuito ou muito barato que resolve por completo um problema pequeno e, ao resolvê-lo, mostra o problema maior que o produto principal resolve. Deve ser tão útil que se pudesse cobrar por ele.",
+  "A parte central apresenta as quatro formas de uma pessoa dar a conhecer o que vende, a que chama «Core Four»: contactar quem já a conhece, publicar conteúdo gratuito, contactar desconhecidos e pagar anúncios. A diferença está em falar com uma pessoa ou com muitas, e em essas pessoas já a conhecerem ou não. O conselho é dominar uma antes de juntar outra.",
+  "Como o tempo de uma só pessoa tem limite, a parte seguinte trata de quem pode trazer contactos por ela: clientes que recomendam, funcionários, agências e afiliados. Todos usam as mesmas quatro atividades; muda apenas quem as faz.",
+  "O livro termina com um plano para começar: escolher uma atividade, fazê-la todos os dias em quantidade e só depois ajustar. Para crescer, a ordem é sempre a mesma: primeiro fazer mais, depois fazer melhor e só no fim experimentar algo novo."],
+ fig:hlQuatro,cap:"As quatro formas de divulgar. Em cima, quem já te conhece; em baixo, desconhecidos. À esquerda fala-se com uma pessoa, à direita com muitas.",
+ extra:`<h2>Quem pode trazer contactos por ti</h2>
+ <ol class="steps">
+  <li><b>1. Clientes</b><span>Recomendam quando ficam muito satisfeitos. Melhorar o produto e pedir a recomendação vem antes de qualquer programa de prémios.</span></li>
+  <li><b>2. Funcionários</b><span>Aprendem a fazer a divulgação que já resulta, com um processo escrito e treino.</span></li>
+  <li><b>3. Agências</b><span>Servem para aprender depressa um canal novo. O objetivo é ficar a saber fazê-lo, e não depender delas para sempre.</span></li>
+  <li><b>4. Afiliados</b><span>Outros negócios com o mesmo público, que recomendam o produto em troca de uma comissão ou de outra vantagem.</span></li>
+ </ol>`,
+ pts:[
+  ["Procura interessados, não contactos","Um nome numa lista ainda não é uma oportunidade. Conta quem deu um sinal claro de interesse.","Mil seguidores que nunca respondem valem menos do que vinte pessoas que pediram um orçamento."],
+  ["Oferece algo que resolva um problema pequeno","O íman pode revelar um problema, dar uma amostra ou oferecer o primeiro passo de vários. Tem de ser útil por si só.","Uma empresa de isolamento oferece uma medição das perdas de calor da casa. O relatório é útil e mostra o que falta fazer."],
+  ["Começa por quem já te conhece","É a forma mais rápida e barata de arranjar os primeiros clientes. Em vez de vender diretamente, pergunta-se se a pessoa conhece alguém com aquele problema.","«Conheces alguém que queira aprender inglês antes do verão? Procuro cinco alunos para começar.»"],
+  ["Dá muito antes de pedir","Cada conteúdo tem de prender a atenção, mantê-la e recompensar quem ficou até ao fim. Só quem dá valor muitas vezes pode pedir de vez em quando.","Uma padaria publica receitas todas as semanas e só de vez em quando anuncia um curso pago."],
+  ["A regra dos 100","Fazer 100 ações de divulgação por dia, durante 100 dias seguidos: 100 contactos, ou 100 minutos a criar conteúdo. A maioria desiste muito antes de ter dados para avaliar.","Dez mensagens sem resposta não provam que o método falha. Mil mensagens já dizem alguma coisa."],
+  ["Mais, melhor, novo","Primeiro aumenta-se a quantidade do que já resulta. Depois corrige-se o ponto onde se perdem mais pessoas. Só no fim se junta um canal novo.","Se muitos visitam a página e poucos deixam o contacto, melhorar a página vem antes de abrir conta noutra rede social."],
+  ["Faz o cliente pagar o próximo cliente","Se um cliente novo der, nos primeiros 30 dias, mais lucro do que custou a conquistar e a servir, o dinheiro deixa de ser o limite ao crescimento.","Se conquistar e servir um cliente custa 40 € e ele deixa 100 € no primeiro mês, sobra dinheiro para ir buscar o seguinte."]
+ ],
+ notes:["Escolhe só uma das quatro atividades e reserva-lhe uma hora fixa por dia, antes de tudo o resto.","Escreve o problema mais pequeno que consegues resolver de graça a um potencial cliente. É esse o teu primeiro íman.","Aponta todos os dias duas contagens: ações feitas e interessados que apareceram.","Lê primeiro $100M Offers: mais contactos não salvam uma oferta fraca."],
+ warn:"A insistência em grandes quantidades pode tornar-se incómoda. Na União Europeia há também regras de privacidade para mensagens comerciais não pedidas, que em muitos casos exigem consentimento prévio. Convém confirmá-las antes de contactar desconhecidos."},
 
 {id:"lean-startup",n:"The Lean Startup",h:84,c:["#a3cbec", "#191919", "#2a628f", "#a3cbec"],m:'<path d="M24 14a10 10 0 1 1-10-10"/>',
  t:"The Lean Startup",a:"Eric Ries · 2011",f:"Negócio",
