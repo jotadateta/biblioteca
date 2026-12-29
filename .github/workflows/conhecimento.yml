@@ -1,0 +1,32 @@
+name: Atualizar conhecimento.md
+
+# Quando o index.html muda em main, volta a gerar o conhecimento.md e grava-o se tiver mudado.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, scripts/gerar-conhecimento.mjs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: conhecimento
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: node scripts/gerar-conhecimento.mjs
+      - name: Gravar se mudou
+        run: |
+          git add conhecimento.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Atualizar conhecimento.md'
+          git pull --rebase origin main
+          git push origin HEAD:main
