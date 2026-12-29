@@ -371,6 +371,21 @@ const blFases=`<svg viewBox="0 0 420 340" role="img" aria-label="As cinco fases 
  </g>
 </svg>`;
 
+const sbHistoria=`<svg viewBox="0 0 420 372" role="img" aria-label="As sete partes da história: o cliente quer algo, tem um problema, encontra um guia, recebe um plano e é chamado a agir; o caminho termina no sucesso ou no fracasso">
+ <defs><marker id="ahsb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kt)"/></marker></defs>
+ <g font-family="Schibsted Grotesk,sans-serif">
+ ${["M191 41H225","M320 75V101","M229 138H195","M100 172V198","M100 272V298","M191 235H320V298"].map((d,i)=>`<path d="${d}" fill="none" stroke="var(--kt)" stroke-width="3"${i===4?' stroke-dasharray="5 5"':''} marker-end="url(#ahsb)"/>`).join('')}
+ ${[["1. Personagem","o cliente quer algo",10,8,0],["2. Problema","algo o impede",230,8,0],["3. Guia","a marca que o ajuda",230,105,1],["4. Plano","passos simples",10,105,0],["5. Chamada à ação","um convite claro",10,202,0],["6. Fracasso","o que se arrisca a perder",10,302,2],["7. Sucesso","como fica a vida depois",230,302,0]].map(([t,s,x,y,k])=>`<rect x="${x}" y="${y}" width="180" height="66" fill="${k===1?'var(--k)':'var(--bg)'}" stroke="${k===2?'var(--bad)':'var(--kt)'}" stroke-width="2"/><text x="${x+14}" y="${y+29}" font-size="17" font-weight="700" fill="${k===1?'var(--on)':'var(--ink)'}">${t}</text><text x="${x+14}" y="${y+50}" font-size="13" fill="${k===1?'var(--on)':'var(--mut)'}">${s}</text>`).join('')}
+ <text x="206" y="226" font-size="13" font-weight="700" fill="var(--kt)">se agir</text><text x="112" y="290" font-size="13" font-weight="700" fill="var(--bad)">se não agir</text>
+ </g>
+</svg>`;
+
+const taCinco=`<svg viewBox="0 0 420 326" role="img" aria-label="Os cinco temas que os compradores mais pesquisam: preço, problemas, comparações, opiniões e os melhores">
+ <g font-family="Schibsted Grotesk,sans-serif">
+ ${[["Preço","«Quanto custa?»"],["Problemas","«O que pode correr mal?»"],["Comparações","«Este ou aquele?»"],["Opiniões","«Vale a pena?»"],["Os melhores","«Qual é o melhor?»"]].map(([t,s],i)=>{const y=8+i*64;return `<rect x="10" y="${y}" width="400" height="50" fill="var(--bg)" stroke="var(--kt)" stroke-width="2"/><circle cx="33" cy="${y+23}" r="8" fill="none" stroke="var(--kt)" stroke-width="2.5"/><path d="M39 ${y+29}l7 7" stroke="var(--kt)" stroke-width="2.5"/><text x="58" y="${y+31}" font-size="15" fill="var(--ink)">${s}</text><rect x="270" y="${y}" width="140" height="50" fill="var(--k)" stroke="var(--kt)" stroke-width="2"/><text x="340" y="${y+31}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on)">${t}</text>`}).join('')}
+ </g>
+</svg>`;
+
 // n: nome curto na barra · h: altura da lombada (%) · c: cores · m: marca SVG 28x28 na lombada
 const books=[
 {id:"leis-do-poder",n:"48 Leis do Poder",h:100,c:["light-dark(#1e1e1e,#ece9e2)", "light-dark(#fff,#1e1e1e)", "#1e1e1e", "#ece9e2"],m:'<path d="M3 9h22M3 19h22"/>',
@@ -754,7 +769,61 @@ const books=[
   ["Descrever sem julgar","Uma imagem clara e específica da situação ajuda mais do que uma avaliação das pessoas.","«Três em cada dez pedidos são refeitos» em vez de «a equipa é descuidada»."]
  ],
  notes:["Antes do próximo projeto, escreve o que precisas do cliente e separa o indispensável do desejável.","Repara em que papel cais mais vezes: perito, par de mãos ou colaborador.","Prepara uma frase neutra para nomear resistência e usa-a uma vez, seguida de silêncio.","Na próxima apresentação de resultados, corta os diapositivos para metade e reserva o tempo para decisões."],
- warn:"Nem toda a objeção é resistência: às vezes o cliente tem razão. E o papel de colaborador não serve para tudo. Numa emergência ou numa tarefa simples e bem definida, ser perito ou par de mãos pode ser a escolha certa."}
+ warn:"Nem toda a objeção é resistência: às vezes o cliente tem razão. E o papel de colaborador não serve para tudo. Numa emergência ou numa tarefa simples e bem definida, ser perito ou par de mãos pode ser a escolha certa."},
+
+{id:"storybrand",n:"Building a StoryBrand",h:94,c:["#f5dc4b", "#191919", "#6f5d00", "#f5dc4b"],m:'<path d="M14 7C10 4 6 4 3 5v18c3-1 7-1 11 2 4-3 8-3 11-2V5c-3-1-7-1-11 2zM14 7v18"/>',
+ t:"Building a StoryBrand",a:"Donald Miller · 2017",f:"Marca e mensagem",
+ lead:"Como explicar o que uma empresa faz de forma que o cliente perceba e queira saber mais. Donald Miller usa a estrutura das histórias para organizar a mensagem de uma marca. A ideia central é uma troca de papéis: o herói é o cliente, e a marca é o guia que o ajuda a chegar onde quer.",
+ sum:["Miller defende que muitas empresas perdem vendas por falta de clareza, e não por falta de qualidade. As pessoas prestam atenção ao que as ajuda a viver melhor e ignoram o que dá trabalho a perceber. Quando uma empresa fala da sua história, dos seus valores e de tudo o que faz ao mesmo tempo, obriga o cliente a esforçar-se, e ele desiste.",
+  "A solução proposta é usar uma estrutura que toda a gente já conhece, a das histórias. O método chama-se SB7 e tem sete partes: uma personagem quer alguma coisa, encontra um problema, conhece um guia, recebe dele um plano, é chamada a agir, evita o fracasso e chega ao sucesso. As respostas a estas sete partes cabem numa página, a que o livro chama BrandScript.",
+  "O erro mais comum é a marca apresentar-se como heroína. Se a empresa é a heroína, o cliente fica sem papel na história. O guia, pelo contrário, já conhece o caminho e mostra duas coisas: empatia, porque percebe a dificuldade, e autoridade, porque sabe resolvê-la. Um testemunho, um número ou alguns clientes conhecidos chegam para provar a segunda.",
+  "O problema do cliente tem três níveis. O externo é o que se vê, o interno é o que ele sente por causa disso e o filosófico é a razão pela qual a situação parece injusta. Segundo Miller, as empresas costumam vender soluções para o nível externo, mas as pessoas decidem sobretudo pelo interno.",
+  "A segunda metade do livro aplica a mensagem ao dia a dia. O site deve dizer, em poucos segundos, o que se oferece, como melhora a vida de quem compra e o que fazer para comprar. Seguem-se uma frase curta que toda a equipa sabe repetir, um conteúdo gratuito em troca do email, mensagens regulares, histórias de clientes e um sistema de recomendações. Em 2025 saiu uma edição revista, com o título Building a StoryBrand 2.0 e mais exemplos."],
+ fig:sbHistoria,cap:"As sete partes da história. A marca entra apenas no terceiro lugar, como guia, e o final depende de o cliente agir.",
+ extra:`<h2>Os três níveis do problema</h2>
+ <p class="cap">Exemplo de uma empresa que pinta casas.</p>
+ <ol class="steps">
+  <li><b>Externo</b><span>O que se vê. «A pintura da casa está velha e a cair.»</span></li>
+  <li><b>Interno</b><span>O que se sente. «Tenho vergonha quando recebo visitas.»</span></li>
+  <li><b>Filosófico</b><span>O que parece injusto. «Ninguém devia ter vergonha da própria casa.»</span></li>
+ </ol>`,
+ pts:[
+  ["O cliente é o herói","A mensagem começa pelo que o cliente quer, e não pela história da empresa.","«Durma bem desde a primeira noite» em vez de «Fabricamos colchões desde 1974»."],
+  ["Escolher um só desejo","Uma empresa pode resolver muitas coisas, mas a mensagem principal deve prometer uma. As outras aparecem depois.","Um ginásio com dez modalidades escolhe uma frase: «Volte a ter energia em 30 minutos por dia.»"],
+  ["Falar do problema interno","Nomear a frustração ou a dúvida mostra que a empresa percebeu a situação e aproxima mais do que descrever o produto.","Um contabilista que escreve «Deixe de ter receio das cartas das Finanças» fala do que o cliente sente."],
+  ["Mostrar empatia e autoridade","Uma sem a outra não chega: só empatia parece simpatia sem competência, e só autoridade parece arrogância.","«Sabemos como é ficar sem aquecimento em janeiro. Já reparámos 2000 caldeiras.»"],
+  ["Dar um plano simples","Poucos passos, com nomes claros, reduzem o receio de começar. Um plano também pode ser uma lista de compromissos que respondem aos medos do cliente.","1. Marque uma visita. 2. Receba o orçamento em dois dias. 3. Escolha a data da obra."],
+  ["Pedir uma ação","O convite direto pede a compra ou a marcação e deve estar bem visível. O convite de transição serve quem ainda não decidiu.","Botão principal: «Marcar consulta». Botão secundário: «Descarregar o guia gratuito»."],
+  ["Mostrar o que está em jogo","Sem consequências não há história. Miller compara o medo ao sal: um pouco dá sabor, demasiado estraga. A imagem do final feliz deve ocupar mais espaço.","Uma frase sobre o custo de adiar a revisão do carro e várias sobre viajar descansado."]
+ ],
+ notes:["Escreve uma frase para cada uma das sete partes, do ponto de vista do cliente, numa só página.","Mostra a página inicial do site a alguém de fora durante cinco segundos e pergunta o que se vende, para que serve e como se compra.","Prepara uma frase de apresentação com quatro elementos: o cliente, o problema, o plano e o resultado.","Escolhe um único botão principal e repete-o ao longo da página."],
+ warn:"O método organiza a mensagem, mas não corrige um produto fraco nem escolhe o mercado. Usado à letra, pode deixar todas as marcas a soar ao mesmo. E a promessa de sucesso tem de ser verdadeira: um problema exagerado para vender depressa destrói a confiança."},
+
+{id:"they-ask",n:"They Ask, You Answer",h:85,c:["#4fb3d9", "#191919", "#12647f", "#7accea"],m:'<circle cx="12" cy="12" r="8"/><path d="M18 18l7 7"/>',
+ t:"They Ask, You Answer",a:"Marcus Sheridan · 2017",f:"Marketing de conteúdo",
+ lead:"Como ganhar a confiança dos clientes respondendo em público a tudo o que eles perguntam. Marcus Sheridan conta como uma empresa de piscinas em risco de fechar recuperou ao publicar respostas honestas no seu site, incluindo sobre preços e defeitos. O livro transforma essa experiência num método para qualquer setor.",
+ sum:["Em 2008, com a crise financeira, a River Pools and Spas, empresa de piscinas de que Sheridan era sócio, começou a perder encomendas e ficou perto de fechar. Sem dinheiro para publicidade, Sheridan passou a escrever à noite, no site da empresa, respostas às perguntas que ouvia dos clientes. O tráfego e os pedidos cresceram, e o negócio recuperou.",
+  "O princípio cabe no título: eles perguntam, tu respondes. Hoje, grande parte da decisão de compra é feita antes do primeiro contacto com um vendedor. Quem pesquisa e não encontra resposta não telefona a perguntar: passa ao site seguinte. Por isso, esconder informação não protege a empresa e só aumenta a desconfiança.",
+  "Sheridan identifica cinco temas que os compradores procuram quase sempre e que as empresas evitam: preço, problemas, comparações, opiniões e listas dos melhores. O exemplo mais conhecido é um artigo sobre quanto custa uma piscina de fibra de vidro. Não dava um valor único: explicava o que faz o preço subir ou descer. O autor atribui a esse artigo mais de três milhões de dólares em vendas.",
+  "O conteúdo também serve para vender. Na «venda com trabalho de casa», o vendedor pede ao cliente que leia um guia ou veja um vídeo antes da reunião. Sheridan reparou que quem tinha visto 30 ou mais páginas do site antes da visita comprava em cerca de 80% dos casos, contra cerca de 25% dos restantes. A reunião deixa de repetir explicações e trata do caso concreto.",
+  "Para resultar, o método não pode ficar só no marketing. São os vendedores que ouvem as perguntas, por isso têm de participar na escolha dos temas. O livro recomenda que a direção apoie o projeto, que haja uma pessoa da casa responsável pelo conteúdo e que se use muito o vídeo, para que o cliente conheça a equipa antes de falar com ela."],
+ fig:taCinco,cap:"Os cinco temas que os compradores mais pesquisam e a pergunta por trás de cada um. São também os que as empresas mais evitam.",
+ extra:`<h2>Sete vídeos que ajudam a vender</h2>
+ <div class="pair">
+  <div><h3>Para esclarecer</h3><p class="cap">Respondem às dúvidas antes da reunião.</p><ul class="list"><li>As perguntas que se repetem em quase todas as reuniões</li><li>Preço e o que o faz variar</li><li>Cada produto: para quem serve e para quem não serve</li><li>O que acontece depois de preencher um formulário</li></ul></div>
+  <div><h3>Para criar confiança</h3><p class="cap">Mostram pessoas e provas.</p><ul class="list"><li>Apresentação curta de cada membro da equipa</li><li>O percurso de um cliente, do problema ao resultado</li><li>A prova do que a empresa afirma sobre si própria</li></ul></div>
+ </div>`,
+ pts:[
+  ["Falar de preço","Mesmo quando o preço depende do caso, é possível explicar os fatores e dar intervalos. Quem não o faz parece ter algo a esconder.","«Uma cozinha nova custa em geral entre X e Y. Estes são os quatro fatores que mais pesam.»"],
+  ["Assumir os problemas","Dizer os defeitos e para quem o produto não serve dá credibilidade a tudo o resto.","Uma loja de pavimentos explica que a madeira maciça não é boa escolha para casas de banho."],
+  ["Comparar com justiça","Os clientes comparam de qualquer forma. É melhor encontrarem uma comparação equilibrada no próprio site.","«Carro elétrico ou híbrido? Cada um compensa em situações diferentes.»"],
+  ["Falar também dos outros","Opiniões e listas dos melhores, mesmo com concorrentes, fazem da empresa uma fonte de informação e não apenas um vendedor.","Uma escola de línguas publica uma lista honesta das melhores aplicações para praticar em casa."],
+  ["Pedir trabalho de casa","Antes da reunião, envia-se um conteúdo útil e explica-se porque vale a pena. Quem se prepara decide melhor, e quem recusa revela pouco interesse.","«Para aproveitarmos bem a hora, veja este vídeo de cinco minutos até quinta-feira.»"],
+  ["Ouvir quem fala com os clientes","As melhores ideias para artigos estão nas perguntas feitas a vendedores e ao apoio ao cliente, com as palavras que os clientes usam.","Cada vendedor aponta durante uma semana todas as perguntas que ouve, e a lista passa a ser o plano de publicações."],
+  ["Ensinar em vez de promover","Um artigo útil responde logo à pergunta, em linguagem simples, e só depois fala da empresa.","Um artigo sobre humidade nas paredes começa pelas causas, e não pelos anos de experiência da empresa."]
+ ],
+ notes:["Escreve as 20 perguntas que os clientes fazem mais vezes, com as palavras deles.","Começa por um artigo sobre preço: o que o faz subir, o que o faz descer e um intervalo realista.","Publica uma página que diga para quem o produto não é indicado.","Antes da próxima reunião, envia um conteúdo curto e pergunta no início o que ficou por esclarecer."],
+ warn:"Os números vêm da experiência do próprio autor. Quem lê 30 páginas já está, à partida, mais interessado em comprar, por isso nem todo o ganho se deve ao conteúdo. O método pede meses de publicação regular, e a forma de pesquisar mudou desde 2017, com mais respostas dadas diretamente por motores de busca e assistentes de IA."}
 ];
 
 // cores: [fundo, texto sobre o fundo, destaque no tema claro, destaque no tema escuro]
