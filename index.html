@@ -336,6 +336,41 @@ const dcTemplo=`<svg viewBox="0 0 420 270" role="img" aria-label="Os quatro pila
  <rect x="18" y="246" width="384" height="14" fill="var(--kt)"/>
 </svg>`;
 
+const gbTres=`<svg viewBox="0 0 420 300" role="img" aria-label="O dono típico de um pequeno negócio: 10% empreendedor, 20% gestor e 70% técnico">
+ ${[["10%","Empreendedor","sonha e vive no futuro",10,28,0],["20%","Gestor","organiza e olha para o passado",42,56,0],["70%","Técnico","executa e vive no presente",102,188,1]].map(([p,t,s,y,h,k])=>`<g font-family="Schibsted Grotesk,sans-serif"><rect x="10" y="${y}" width="130" height="${h}" fill="${k?'var(--k)':'var(--bg)'}" stroke="var(--kt)" stroke-width="2"/><text x="75" y="${y+h/2+7}" text-anchor="middle" font-size="20" font-weight="700" fill="${k?'var(--on)':'var(--ink)'}">${p}</text><text x="160" y="${y+h/2-1}" font-size="18" font-weight="700" fill="var(--ink)">${t}</text><text x="160" y="${y+h/2+17}" font-size="13.5" fill="var(--mut)">${s}</text></g>`).join('')}
+</svg>`;
+
+const wsOpcoes=`<svg viewBox="0 0 420 290" role="img" aria-label="Três opções numa proposta: cada uma inclui a anterior e acrescenta valor">
+ <g font-family="Schibsted Grotesk,sans-serif" text-anchor="middle">
+ ${[0,1,2].map(i=>{const x=10+i*136;return Array.from({length:i+1},(_,j)=>{const y=196-j*66,n=j===i;return `<rect x="${x}" y="${y}" width="128" height="62" fill="${n?'var(--k)':'var(--bg)'}" stroke="var(--kt)" stroke-width="2"/><text x="${x+64}" y="${y+36}" font-size="14" font-weight="700" fill="${n?'var(--on)':'var(--ink)'}">${["Resolver","Prevenir","Acompanhar"][j]}</text>`}).join('')+`<text x="${x+64}" y="282" font-size="15" font-weight="700" fill="var(--ink)">Opção ${i+1}</text>`}).join('')}
+ </g>
+ <text x="10" y="40" font-family="Schibsted Grotesk,sans-serif" font-size="18" font-weight="700" fill="var(--ink)">Mais valor,</text>
+ <text x="10" y="62" font-family="Schibsted Grotesk,sans-serif" font-size="18" font-weight="700" fill="var(--ink)">honorários maiores</text>
+</svg>`;
+
+const msMistura=`<svg viewBox="0 0 420 310" role="img" aria-label="Três tipos de projeto e a mistura de seniores, intermédios e juniores que cada um pede">
+ <g font-family="Schibsted Grotesk,sans-serif" text-anchor="middle">
+ ${[["Cérebro","problema novo",[110,60,40]],["Experiência","problema conhecido",[60,80,70]],["Procedimento","problema repetido",[26,54,130]]].map(([t,s,h],i)=>{const x=10+i*140;let y=40;return h.map((v,j)=>{const r=`<rect x="${x}" y="${y}" width="120" height="${v}" fill="${j?'var(--bg)':'var(--k)'}" stroke="var(--kt)" stroke-width="2"/><text x="${x+60}" y="${y+v/2+5}" font-size="13.5" font-weight="700" fill="${j?'var(--ink)':'var(--on)'}">${["Seniores","Intermédios","Juniores"][j]}</text>`;y+=v;return r}).join('')+`<text x="${x+60}" y="276" font-size="16" font-weight="700" fill="var(--ink)">${t}</text><text x="${x+60}" y="296" font-size="12.5" fill="var(--mut)">${s}</text>`}).join('')}
+ <text x="70" y="24" font-size="13.5" font-weight="700" fill="var(--kt)">Pouca delegação</text><text x="350" y="24" font-size="13.5" font-weight="700" fill="var(--kt)">Muita delegação</text>
+ </g>
+ <path d="M140 19H272M264 13L272 19L264 25" fill="none" stroke="var(--kt)" stroke-width="2.5"/>
+</svg>`;
+
+const spQuatro=`<svg viewBox="0 0 420 336" role="img" aria-label="As quatro perguntas SPIN: situação, problema, implicação e necessidade de solução">
+ <g font-family="Schibsted Grotesk,sans-serif">
+ ${[["S","Situação","«Como tratam hoje das encomendas?»"],["P","Problema","«Onde é que costuma falhar?»"],["I","Implicação","«O que acontece quando falha?»"],["N","Necessidade de solução","«Em que ajudaria se não falhasse?»"]].map(([l,t,s],i)=>{const y=8+i*82,k=i>1;return `<rect x="10" y="${y}" width="400" height="70" fill="var(--bg)" stroke="var(--kt)" stroke-width="2"/><rect x="10" y="${y}" width="70" height="70" fill="var(--k)" stroke="var(--kt)" stroke-width="2"/><text x="45" y="${y+47}" text-anchor="middle" font-size="34" font-weight="700" fill="var(--on)">${l}</text><text x="98" y="${y+30}" font-size="18" font-weight="700" fill="var(--ink)">${t}</text><text x="98" y="${y+53}" font-size="14" fill="var(--mut)">${s}</text>`+(i<3?`<path d="M45 ${y+70}v12" stroke="var(--kt)" stroke-width="4"/>`:'')}).join('')}
+ </g>
+</svg>`;
+
+const blFases=`<svg viewBox="0 0 420 340" role="img" aria-label="As cinco fases de um projeto de consultoria, com regresso ao contrato quando o problema muda">
+ <defs><marker id="ahbl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--kt)"/></marker></defs>
+ <g font-family="Schibsted Grotesk,sans-serif">
+ ${["Entrada e contrato","Descoberta e diálogo","Análise e decisão de agir","Envolvimento e execução","Prolongar, recomeçar ou fechar"].map((t,i)=>{const y=6+i*68;return `<rect x="10" y="${y}" width="286" height="50" fill="${i?'var(--bg)':'var(--k)'}" stroke="var(--kt)" stroke-width="2"/><text x="26" y="${y+31}" font-size="15" font-weight="700" fill="${i?'var(--ink)':'var(--on)'}">${i+1}. ${t}</text>`+(i<4?`<path d="M153 ${y+51}V${y+65}" stroke="var(--kt)" stroke-width="3" marker-end="url(#ahbl)"/>`:'')}).join('')}
+ <path d="M297 99H322V31H301" fill="none" stroke="var(--kt)" stroke-width="3" marker-end="url(#ahbl)"/>
+ <text x="332" y="54" font-size="13" fill="var(--mut)">o problema</text><text x="332" y="70" font-size="13" fill="var(--mut)">afinal é outro:</text><text x="332" y="86" font-size="13" fill="var(--mut)">renegociar</text>
+ </g>
+</svg>`;
+
 // n: nome curto na barra · h: altura da lombada (%) · c: cores · m: marca SVG 28x28 na lombada
 const books=[
 {id:"leis-do-poder",n:"48 Leis do Poder",h:100,c:["light-dark(#1e1e1e,#ece9e2)", "light-dark(#fff,#1e1e1e)", "#1e1e1e", "#ece9e2"],m:'<path d="M3 9h22M3 19h22"/>',
@@ -580,7 +615,146 @@ const books=[
   ["Faz um pré-mortem","Antes de começar, imagina-se que o projeto já falhou e pergunta-se porquê. Os riscos aparecem antes de custarem dinheiro.","«Daqui a seis meses, o projeto falhou. Porquê?» Cada resposta é um risco a tratar já."],
   ["Pergunta «quem?», não «como?»","Em vez de aprender a fazer tudo, procurar a melhor pessoa para cada coisa.","Em vez de passar meses a aprender contabilidade, encontrar o melhor contabilista."]
  ],
- notes:["Lê-se bem uma lei por dia: são 33 capítulos curtos.","Funciona como revisão de outros livros desta biblioteca: há leis que repetem Hábitos Atómicos (1% e hábitos), The Lean Startup (falhar depressa), Influence e $100M Offers (preço com três opções).","Em cada lei, pergunta onde é que já a viste acontecer, a ti ou a alguém que conheces."]}
+ notes:["Lê-se bem uma lei por dia: são 33 capítulos curtos.","Funciona como revisão de outros livros desta biblioteca: há leis que repetem Hábitos Atómicos (1% e hábitos), The Lean Startup (falhar depressa), Influence e $100M Offers (preço com três opções).","Em cada lei, pergunta onde é que já a viste acontecer, a ti ou a alguém que conheces."]},
+
+{id:"e-myth",n:"The E-Myth Revisited",h:93,c:["#17696b", "#fff", "#17696b", "#76c7c4"],m:'<path d="M4 24V4h20v20zM4 14h20M14 14v10"/>',
+ t:"The E-Myth Revisited",a:"Michael E. Gerber · 1995",f:"Gestão",
+ lead:"Porque é que tantos pequenos negócios dependem do dono para tudo, e como deixar de ser assim. Gerber defende que saber fazer o trabalho não é o mesmo que saber gerir um negócio que faz esse trabalho. A solução que propõe é desenhar a empresa como se fosse preciso repeti-la muitas vezes.",
+ sum:["O «E-Myth» do título é o mito do empreendedor: a ideia de que quem abre um negócio é um visionário disposto a correr riscos. Segundo Gerber, o caso mais comum é outro. Alguém que é bom num ofício cansa-se de trabalhar para os outros e decide abrir a sua própria empresa, partindo do princípio de que dominar o trabalho técnico chega para gerir o negócio. O autor chama a isso o erro fatal.",
+  "Cada dono de negócio tem dentro de si três personalidades em conflito. O empreendedor imagina o futuro, o gestor quer ordem e o técnico quer fazer o trabalho com as próprias mãos. Gerber estima que o dono típico é 10% empreendedor, 20% gestor e 70% técnico, e que é por isso que a empresa acaba por ser apenas um emprego com mais preocupações.",
+  "O livro descreve depois as fases de crescimento. Na infância, o dono e o negócio são a mesma coisa. Na adolescência, chega a primeira ajuda e o dono entrega tarefas sem explicar como devem ser feitas; quando algo corre mal, volta a fazer tudo sozinho. A maturidade não é uma consequência da idade: é própria de empresas pensadas desde o início para funcionarem com método.",
+  "A resposta é o «protótipo de franchising». O dono não precisa de abrir franchises, mas deve construir a empresa como se fosse vender milhares de cópias iguais, com processos escritos que pessoas comuns consigam seguir com bons resultados. Resume-se numa frase conhecida do livro: trabalhar sobre o negócio, e não apenas dentro dele.",
+  "Para lá chegar, Gerber propõe um ciclo de três atividades que nunca acaba: inovar (procurar uma forma melhor), quantificar (medir se é mesmo melhor) e orquestrar (fazer sempre assim, até aparecer algo melhor). As ideias são contadas através das conversas do autor com Sarah, dona de uma loja de tartes esgotada pelo próprio negócio."],
+ fig:gbTres,cap:"As três personalidades do dono típico, segundo a estimativa de Gerber. O problema não é ter um técnico, é não deixar espaço aos outros dois.",
+ extra:`<h2>Os sete passos para desenhar o negócio</h2>
+ <ol class="steps">
+  <li><b>1. Objetivo de vida</b><span>O que o dono quer da sua vida. O negócio deve servi-lo, e não o contrário.</span></li>
+  <li><b>2. Objetivo estratégico</b><span>Como será a empresa quando estiver pronta: dimensão, clientes e padrões.</span></li>
+  <li><b>3. Organização</b><span>O organigrama da empresa futura, com funções, mesmo que hoje uma pessoa ocupe todas.</span></li>
+  <li><b>4. Gestão</b><span>Um sistema que produz bons resultados sem depender de gestores excecionais.</span></li>
+  <li><b>5. Pessoas</b><span>Explicar o porquê do trabalho e criar um ambiente onde se queira fazê-lo bem.</span></li>
+  <li><b>6. Marketing</b><span>Saber quem é o cliente e o que o leva a decidir.</span></li>
+  <li><b>7. Sistemas</b><span>Ligar tudo: equipamentos, formas de trabalhar e informação.</span></li>
+ </ol>`,
+ pts:[
+  ["Saber fazer não é saber gerir","O trabalho técnico e o negócio que o vende são duas coisas diferentes, e a segunda também se aprende.","Uma excelente cozinheira abre um restaurante e descobre que passa o dia em compras, contas e horários."],
+  ["Trabalhar sobre o negócio","Parte do tempo tem de ir para melhorar a forma como a empresa funciona, e não só para servir o próximo cliente.","Em vez de responder sempre à mesma dúvida, o dono de uma loja escreve a resposta e ensina a equipa a usá-la."],
+  ["Delegar não é abdicar","Entregar uma tarefa sem explicar o resultado esperado é abandoná-la. Delegar exige um método e uma forma de verificar.","«Trata das encomendas» é abdicar. Uma lista de passos com uma revisão à sexta-feira é delegar."],
+  ["Depender do sistema, não de talentos raros","Se só uma pessoa excecional consegue fazer o trabalho, o negócio não se consegue repetir. O processo deve permitir que pessoas comuns façam um trabalho muito bom.","Uma lista de verificação permite que qualquer funcionário de um hotel prepare o quarto com o mesmo cuidado."],
+  ["Resultados previsíveis","O cliente volta quando sabe o que vai receber. Uma experiência ótima uma vez e fraca na seguinte afasta mais do que uma experiência sempre boa.","Um barbeiro que muda a forma de atender a cada visita perde um cliente que até gostou do primeiro corte."],
+  ["Inovar, medir, fixar","Testa-se uma mudança pequena, mede-se o efeito e só depois se transforma em regra.","Uma loja experimenta outra frase de boas-vindas durante duas semanas, compara as vendas e fica com a melhor."],
+  ["Desenhar a empresa futura","O organigrama deve mostrar as funções de que a empresa vai precisar. Quem começa ocupa várias e vai-as entregando uma a uma.","Um fundador assina hoje como vendas, produção e contas, e escreve o manual da primeira função que quer passar a outra pessoa."]
+ ],
+ notes:["Regista durante uma semana quanto tempo passas como técnico, como gestor e como empreendedor.","Escolhe a tarefa que mais se repete e escreve-a passo a passo, para que outra pessoa a consiga fazer sem ti.","Desenha o organigrama da empresa daqui a cinco anos e põe um nome em cada função, mesmo que seja sempre o mesmo.","Marca uma hora fixa por semana só para melhorar a forma como o negócio funciona."],
+ warn:"O modelo inspira-se em cadeias como a McDonald's e nem tudo se transfere para trabalhos que exigem muito critério ou criatividade. Nesses casos, faz mais sentido normalizar o que se repete à volta do trabalho especializado do que o trabalho inteiro."},
+
+{id:"million-dollar-consulting",n:"Million Dollar Consulting",h:86,c:["#232e63", "#fff", "#232e63", "#a9b5f2"],m:'<path d="M3 25h7V17H3zM10 25h8V10h-8zM18 25h7V3h-7z"/>',
+ t:"Million Dollar Consulting",a:"Alan Weiss · 1992",f:"Consultoria",
+ lead:"Como construir uma atividade de consultoria rentável sem vender horas. Alan Weiss defende que o cliente paga pela melhoria que obtém, e não pelo tempo que o consultor gasta. Daí resulta uma forma diferente de conversar, de propor e de definir preços.",
+ sum:["Para Weiss, o papel do consultor é melhorar a situação do cliente. Parece uma definição simples, mas muda tudo: se o que conta é o cliente ficar melhor, então o número de dias, de reuniões ou de páginas do relatório é irrelevante. O consultor deve apresentar-se como parceiro de quem decide, e não como um fornecedor de mão de obra.",
+  "A ideia mais conhecida do livro são os honorários baseados no valor. Cobrar à hora cria um conflito: o consultor ganha mais quando demora mais, enquanto o cliente quer o problema resolvido depressa. Além disso, o rendimento fica limitado pelas horas do dia. Weiss propõe um valor fixo por projeto, definido em função do benefício, e aponta para um retorno de cerca de dez para um a favor do cliente.",
+  "Para isso é preciso chegar a um «acordo conceptual» antes de escrever qualquer proposta. Consultor e decisor têm de concordar em três coisas: os objetivos, a forma de medir o progresso e o valor de os atingir. A proposta passa a ser um resumo do que já foi combinado, e não uma tentativa de convencer. Inclui três opções, cada uma com mais valor do que a anterior.",
+  "O livro trata também de como atrair clientes. Em vez de contactos a frio, Weiss prefere criar «gravidade»: publicar, falar em público, participar em associações e, acima de tudo, pedir recomendações. A maior parte do trabalho deve vir de clientes que voltam, porque a relação já existe e a confiança também.",
+  "Por fim, há conselhos sobre a própria atividade. A verdadeira riqueza é o tempo livre, por isso crescer não obriga a ter uma equipa grande. É preferível reduzir o trabalho necessário em cada projeto e, de tempos a tempos, abandonar os clientes menos rentáveis para abrir espaço a outros melhores."],
+ fig:wsOpcoes,cap:"Três opções numa proposta. Cada uma inclui a anterior, e a pergunta deixa de ser «sim ou não» para passar a ser «qual delas». Os nomes dos blocos são um exemplo.",
+ extra:`<h2>O acordo antes da proposta</h2>
+ <ol class="steps">
+  <li><b>1. Objetivos</b><span>O que deve ficar melhor. Descreve-se um resultado, e não uma tarefa: «perder menos clientes», e não «fazer um inquérito».</span></li>
+  <li><b>2. Medidas</b><span>Como se vai saber que se está a avançar. Cada objetivo precisa de pelo menos um indicador.</span></li>
+  <li><b>3. Valor</b><span>O que significa para a organização atingir o objetivo, se possível em dinheiro por ano.</span></li>
+  <li><b>4. Proposta</b><span>Só agora se escreve: resume o acordo, apresenta três opções e indica os honorários.</span></li>
+ </ol>`,
+ pts:[
+  ["Cobrar pelo valor, não pelo tempo","O preço parte do benefício para o cliente. Quem resolve mais depressa não deve ser penalizado por isso.","Se um projeto poupa 200 000 € por ano, honorários de 20 000 € são fáceis de justificar, demore ele duas ou dez semanas."],
+  ["Falar com quem decide","O «comprador económico» é quem pode aprovar a despesa. Falar só com intermediários atrasa e enfraquece a proposta.","Antes de propor, perguntar: «Além de si, quem tem de estar de acordo para isto avançar?»"],
+  ["Resultados, não tarefas","Um workshop ou um relatório são meios. O cliente compra o que muda depois deles.","«Formar 30 vendedores» é uma tarefa. «Aumentar as vendas por visita» é um objetivo."],
+  ["Oferecer sempre três opções","Dar escolha aumenta a probabilidade de um sim e permite ao cliente decidir quanto valor quer.","Uma opção resolve o problema, a segunda evita que volte e a terceira junta acompanhamento durante um ano."],
+  ["Preço só no fim","Falar de honorários antes de se perceber o valor transforma a conversa numa comparação de custos.","À pergunta «quanto custa?», responder: «Depende do que quer atingir. Posso fazer-lhe algumas perguntas primeiro?»"],
+  ["Atrair em vez de perseguir","Artigos, palestras e recomendações fazem com que o cliente chegue já com confiança. A recomendação é a fonte mais forte.","Pedir uma recomendação a meio de um projeto que corre bem, em vez de esperar pelo fim."],
+  ["Largar para crescer","Weiss sugere rever a carteira com regularidade e deixar os clientes menos rentáveis, de preferência indicando-lhes outra pessoa.","Um contrato antigo que ocupa muito e rende pouco dá lugar a dois projetos mais adequados."]
+ ],
+ notes:["Pega na última proposta que fizeste e reescreve cada tarefa como um resultado para o cliente.","Prepara três perguntas sobre valor, por exemplo: «O que acontece se nada mudar durante um ano?»","Na próxima proposta apresenta três opções, da mais simples à mais completa.","Faz a lista dos clientes atuais e marca os que ocupam muito tempo para o que rendem."],
+ warn:"Cobrar pelo valor exige confiança, acesso a quem decide e um benefício que se consiga estimar. Em contratação pública, em setores com tabelas ou em quem está a começar, pode ser preciso um preço fixo por projeto como passo intermédio."},
+
+{id:"maister",n:"Professional Service Firm",h:98,c:["#d9d2c2", "#191919", "#6b5d3b", "#d9d2c2"],m:'<path d="M14 3L26 25H2zM8 14.5h12"/>',
+ t:"Managing the Professional Service Firm",a:"David H. Maister · 1993",f:"Consultoria",
+ lead:"Como gerir empresas que vendem conhecimento, como consultoras, ateliers ou sociedades de advogados. Maister mostra que o tipo de problema que a empresa resolve determina a equipa de que precisa, o que pode cobrar e como ganha dinheiro. É considerado uma referência na gestão de serviços profissionais.",
+ sum:["Uma empresa de serviços profissionais não tem fábrica nem stock: tem pessoas com conhecimento. Maister parte daí para explicar que ela compete em dois mercados ao mesmo tempo, o dos clientes e o do talento, e que tem de equilibrar três objetivos: servir bem os clientes, dar satisfação e carreira a quem lá trabalha e obter bons resultados financeiros.",
+  "O centro do livro é a distinção entre três tipos de trabalho. Nos projetos de «cérebro», o problema é novo e complexo, e o cliente paga criatividade. Nos de «cabelos grisalhos», o problema já apareceu noutros clientes e paga-se a experiência. Nos de «procedimento», o caminho é bem conhecido e paga-se a eficiência. Uma área de trabalho tende a deslocar-se do primeiro para o último à medida que o mercado aprende.",
+  "Cada tipo pede uma equipa diferente. A alavancagem, ou seja, a proporção entre juniores e seniores, é a decisão que mais pesa: define quem faz o trabalho, quanto custa, que hipóteses de promoção existem e quanto lucro sobra. Uma equipa que não corresponde ao tipo de trabalho sai cara ou entrega mal.",
+  "Maister aponta depois um hábito dispendioso, a falta de delegação. Os seniores fazem muito trabalho que pessoas mais novas poderiam fazer, e o autor estima que isso ocupe 40% a 50% da capacidade das empresas. O resultado é um lucro menor, seniores sem tempo para desenvolver a empresa e juniores que não aprendem.",
+  "A última grande ideia é que o futuro se constrói com clientes atuais e com competências novas. A maioria das empresas gasta a sua energia a perseguir clientes novos, quando os que já tem são a melhor fonte de trabalho. E a satisfação deles depende tanto da forma como são tratados como da qualidade técnica do serviço."],
+ fig:msMistura,cap:"Os três tipos de projeto e a equipa que cada um pede. As proporções são ilustrativas: quanto mais conhecido é o problema, mais trabalho se pode delegar.",
+ extra:`<h2>De onde vem o lucro por sócio</h2>
+ <ol class="steps">
+  <li><b>Margem</b><span>A parte das receitas que sobra depois dos custos. É a mais vigiada, mas cortar custos tem um limite.</span></li>
+  <li><b>× Produtividade</b><span>A receita por profissional: quanto se cobra e que parte do tempo é faturada. Sobe quando o trabalho é mais valioso.</span></li>
+  <li><b>× Alavancagem</b><span>O número de profissionais por sócio. Sobe quando se delega o que já se sabe fazer bem.</span></li>
+ </ol>`,
+ pts:[
+  ["Saber que tipo de trabalho se vende","Criatividade, experiência ou eficiência: cada uma tem clientes, preços e equipas próprias. Prometer uma e entregar outra desilude.","Um cliente com um problema jurídico inédito quer o melhor especialista. Para um contrato normal, quer rapidez e um preço justo."],
+  ["Ajustar a equipa ao problema","Trabalho rotineiro feito por seniores fica caro. Trabalho inédito entregue a juniores corre mal.","Num atelier, o conceito do edifício é do arquiteto principal e os desenhos de pormenor seguem regras já definidas."],
+  ["Delegar mais do que parece natural","Fazer sozinho é mais rápido hoje e mais caro todos os dias seguintes. Ensinar conta como investimento.","Uma contabilista gasta três horas a ensinar um fecho mensal e recupera um dia em cada mês."],
+  ["O conhecimento envelhece","O que hoje é raro amanhã é comum. A empresa tem de escolher: aprender algo novo ou tornar-se muito eficiente no que já faz.","Criar um site simples era trabalho de especialistas; hoje há ferramentas que o fazem em horas."],
+  ["Satisfação é perceção menos expectativa","O cliente compara o que sentiu com o que esperava. Gerir expectativas e comunicar bem é parte do serviço.","Avisar na segunda-feira que o relatório chega na quinta vale mais do que o entregar na quarta sem dizer nada."],
+  ["Cuidar primeiro de quem já é cliente","Já existe confiança e já se conhece o negócio deles. É aí que o novo trabalho aparece com menos esforço.","Uma reunião sem fatura, só para perceber os planos do cliente para o ano seguinte, costuma revelar o próximo projeto."],
+  ["Tratar da saúde, não só da higiene","Horas faturadas e cobranças são higiene: necessárias, mas de curto prazo. Competências, inovação e reputação são a saúde da empresa.","Reservar uma tarde por mês para transformar um projeto terminado num método que se possa voltar a usar."]
+ ],
+ notes:["Classifica os últimos dez projetos: cérebro, experiência ou procedimento. Repara onde está a maioria.","Lista as tarefas da semana que outra pessoa podia fazer com uma boa explicação, e entrega uma.","Escolhe um trabalho que já fizeste três vezes e escreve o método, com modelos e listas de verificação.","Marca uma conversa com um cliente atual sem nada para vender: só para ouvir."],
+ warn:"O livro reúne artigos escritos nos anos 80 e 90, sobretudo sobre grandes sociedades com muitos sócios. Os princípios continuam úteis, mas parte do trabalho que então cabia a juniores é hoje feita por software, o que muda as contas da alavancagem."},
+
+{id:"spin-selling",n:"SPIN Selling",h:82,c:["#f0682a", "#191919", "#ab400c", "#ff9a66"],m:'<path d="M4 4h20v15H13l-6 6v-6H4z"/>',
+ t:"SPIN Selling",a:"Neil Rackham · 1988",f:"Vendas",
+ lead:"O que fazem de diferente os vendedores que fecham negócios grandes. Em vez de se basear em opiniões, Rackham analisou cerca de 35 000 conversas de venda. Concluiu que, nas vendas complexas, ganha quem faz as perguntas certas, e não quem pressiona mais.",
+ sum:["Até aos anos 80, a formação em vendas ensinava técnicas de fecho, respostas a objeções e perguntas abertas. Rackham e a sua empresa, a Huthwaite, observaram vendedores em reuniões reais durante cerca de uma década e descobriram que esses métodos podem funcionar em vendas pequenas, mas falham ou prejudicam quando o valor é alto, há várias reuniões e mais do que uma pessoa decide.",
+  "O livro divide cada reunião em quatro momentos: abertura, investigação, demonstração de capacidade e obtenção de um compromisso. A investigação é o mais importante. A abertura pesa pouco, e insistir muito cedo no produto costuma criar objeções em vez de as resolver.",
+  "A sigla SPIN resume a sequência de perguntas que os melhores vendedores usam. As de situação recolhem factos. As de problema descobrem dificuldades. As de implicação exploram as consequências dessas dificuldades. As de necessidade de solução levam o cliente a dizer, por palavras suas, o que ganharia em resolvê-las.",
+  "Por trás das perguntas está uma distinção essencial. Uma necessidade implícita é uma queixa: «isto às vezes é lento». Uma necessidade explícita é um desejo claro: «precisamos de reduzir este tempo». Nas vendas pequenas, a queixa pode chegar. Nas grandes, o problema tem de parecer maior do que o custo e o incómodo de mudar, e é isso que as perguntas de implicação ajudam a perceber.",
+  "A mesma lógica explica como falar do produto. Características são factos, vantagens dizem como ajudam em geral e benefícios mostram como respondem a uma necessidade que o cliente já exprimiu. Só os benefícios estão fortemente ligados ao sucesso nas vendas grandes. O livro termina com conselhos para treinar: um comportamento de cada vez, muitas repetições e primeiro em situações de pouco risco."],
+ fig:spQuatro,cap:"As quatro perguntas, da mais factual à mais valiosa. As duas últimas são as que mais distinguem os melhores vendedores.",
+ extra:`<h2>Como terminou a reunião?</h2>
+ <div class="pair">
+  <div><h3>Avanço</h3><p class="cap">O cliente aceita fazer algo concreto que aproxima a decisão.</p><ul class="list"><li>Marca uma reunião com quem decide</li><li>Aceita um teste com data</li><li>Entrega os dados necessários para o estudo</li></ul></div>
+  <div><h3>Continuação</h3><p class="cap">A conversa foi simpática, mas ninguém se comprometeu com nada.</p><ul class="list"><li>«Gostámos muito, vamos falando»</li><li>«Envie-nos uma apresentação»</li><li>«Contacte-nos daqui a uns meses»</li></ul></div>
+ </div>`,
+ pts:[
+  ["Poucas perguntas de situação","São necessárias, mas cansam o cliente e interessam sobretudo ao vendedor. O que se puder descobrir antes, não se pergunta.","O número de lojas está no site. Na reunião, pergunta-se o que muda entre uma loja e outra."],
+  ["Procurar o problema","Sem dificuldade não há razão para mudar. Vale a pena preparar, antes da reunião, os problemas que o produto resolve.","«Está satisfeito com o tempo que demora a responder às reclamações?»"],
+  ["Explorar as consequências","As perguntas de implicação ligam um incómodo a custos, atrasos ou outras áreas. São as mais difíceis e as que mais precisam de preparação.","«Quando a entrega se atrasa, o que acontece ao resto do planeamento? E ao cliente final?»"],
+  ["Deixar o cliente dizer o valor","Quando é o cliente a explicar o benefício, acredita mais nele e consegue defendê-lo internamente.","«Se esse relatório saísse sozinho, em que é que a equipa passaria a usar o tempo?»"],
+  ["Prevenir objeções","Muitas objeções aparecem porque a solução foi apresentada cedo demais. Mais perguntas antes significam menos resistência depois.","«É caro» costuma querer dizer que o problema ainda não pareceu suficientemente grande."],
+  ["Não forçar o fecho","Em decisões grandes, as técnicas de pressão afastam. Funciona melhor resumir o que foi dito e propor o passo seguinte.","«Falámos de três pontos. Faz sentido vermos o segundo com o responsável financeiro na próxima semana?»"],
+  ["Procurar um avanço em cada reunião","Antes de entrar, define-se que compromisso realista faria a venda progredir.","O objetivo da primeira visita não é vender: é conseguir uma visita às instalações."]
+ ],
+ notes:["Antes da próxima reunião, escreve três problemas prováveis do cliente e duas consequências para cada um.","Define o avanço que queres obter e uma alternativa mais pequena.","Treina um só tipo de pergunta de cada vez, em pelo menos três conversas, antes de avaliares se resulta.","No fim, anota se houve avanço ou continuação."],
+ warn:"As perguntas de implicação servem para perceber um problema real, não para assustar. Usadas com exagero, soam a interrogatório ou a manipulação. A investigação é dos anos 70 e 80, e hoje os clientes chegam muitas vezes à reunião já informados."},
+
+{id:"flawless-consulting",n:"Flawless Consulting",h:89,c:["#7a2747", "#fff", "#7a2747", "#eb9db9"],m:'<circle cx="10" cy="14" r="8"/><circle cx="18" cy="14" r="8"/>',
+ t:"Flawless Consulting",a:"Peter Block · 1981",f:"Consultoria",
+ lead:"Como conseguir que os conselhos de um especialista sejam mesmo usados. Peter Block parte de uma dificuldade comum: ter razão não chega quando não se tem poder para decidir. O livro trata da relação entre consultor e cliente, fase a fase, e das conversas difíceis que quase todos evitam.",
+ sum:["Para Block, consultor é qualquer pessoa que tenta influenciar uma decisão sem ter autoridade para a tomar. A definição inclui consultores externos, mas também técnicos de recursos humanos, de informática ou de finanças dentro de uma empresa. O problema de todos é o mesmo: o trabalho pode estar tecnicamente certo e acabar esquecido numa gaveta.",
+  "O consultor pode assumir três papéis. Como perito, decide a solução e o cliente assiste. Como «par de mãos», executa o que o cliente pede sem discutir. Como colaborador, partilha com o cliente a responsabilidade pelo diagnóstico, pelas decisões e pela execução. Block prefere este último, porque quem participou na solução tem mais vontade de a pôr em prática.",
+  "«Sem falhas» não significa que tudo corra bem. Significa duas coisas que dependem do consultor: ser autêntico, dizendo com respeito o que está a sentir na relação, e cumprir as tarefas de cada fase. O que o cliente faz com a recomendação é responsabilidade dele, e tem até o direito de falhar.",
+  "A fase decisiva é a primeira, o contrato. Não se trata do documento, mas de um acordo claro sobre o que cada parte quer, o que oferece, os limites, os prazos e a confidencialidade. É nesse momento que o consultor tem mais margem para negociar, e a maior parte dos problemas que surgem mais tarde nasce de um acordo mal feito no início.",
+  "O livro dedica muita atenção à resistência. Pedidos intermináveis de pormenores, falta de tempo, silêncio ou uma concordância demasiado rápida escondem muitas vezes o receio de perder o controlo ou de ficar vulnerável. A resposta não é apresentar mais argumentos: é nomear o que se está a ver, em tom neutro, e depois calar-se e ouvir."],
+ fig:blFases,cap:"As cinco fases de um projeto. Se a descoberta mostrar que o problema é outro, volta-se ao contrato em vez de seguir em frente.",
+ extra:`<h2>Os três papéis do consultor</h2>
+ <ol class="steps">
+  <li><b>Perito</b><span>«Deixe comigo.» É rápido e lisonjeiro, mas o cliente fica de fora e pode não assumir a solução.</span></li>
+  <li><b>Par de mãos</b><span>«Diga-me o que quer.» Evita conflitos, mas se o diagnóstico do cliente estiver errado, ninguém o corrige.</span></li>
+  <li><b>Colaborador</b><span>«Vamos resolver isto juntos.» Demora mais no início e deixa o cliente capaz de continuar sozinho.</span></li>
+ </ol>`,
+ pts:[
+  ["Fazer bem o contrato","Antes de começar, combinar objetivos, limites, acesso a informação, papel de cada um, prazos e confidencialidade.","«Para isto resultar, preciso de falar com a equipa sem a chefia presente. É possível?»"],
+  ["Dizer também o que se quer","O consultor tem direito a pedir o que precisa. Convém separar o indispensável do desejável e dizê-lo de forma simples.","Indispensável: acesso aos dados de vendas. Desejável: uma reunião semanal em vez de quinzenal."],
+  ["Desconfiar do primeiro diagnóstico","O problema apresentado raramente é o problema todo. Redefini-lo é uma das maiores contribuições do consultor.","Pedem formação para a equipa de atendimento, mas as queixas vêm de um prazo de entrega que ninguém consegue cumprir."],
+  ["Nomear a resistência","Descrever o que se observa, sem acusar, e esperar pela resposta. O silêncio que se segue é útil.","«Reparo que tem respondido muito brevemente. O que o preocupa neste projeto?»"],
+  ["Não levar a resistência a peito","É uma reação à mudança e ao desconforto, e não um ataque pessoal. Também pode conter uma objeção válida, que merece ser ouvida.","Um diretor que questiona o método pela terceira vez pode estar preocupado com o que os resultados dizem da sua área."],
+  ["Apresentar pouco, conversar muito","Na reunião de resultados, a apresentação deve ocupar uma parte pequena do tempo. O resto é para reações e decisões.","Numa reunião de uma hora, 12 minutos de conclusões e o restante para decidir o que fazer."],
+  ["Descrever sem julgar","Uma imagem clara e específica da situação ajuda mais do que uma avaliação das pessoas.","«Três em cada dez pedidos são refeitos» em vez de «a equipa é descuidada»."]
+ ],
+ notes:["Antes do próximo projeto, escreve o que precisas do cliente e separa o indispensável do desejável.","Repara em que papel cais mais vezes: perito, par de mãos ou colaborador.","Prepara uma frase neutra para nomear resistência e usa-a uma vez, seguida de silêncio.","Na próxima apresentação de resultados, corta os diapositivos para metade e reserva o tempo para decisões."],
+ warn:"Nem toda a objeção é resistência: às vezes o cliente tem razão. E o papel de colaborador não serve para tudo. Numa emergência ou numa tarefa simples e bem definida, ser perito ou par de mãos pode ser a escolha certa."}
 ];
 
 // cores: [fundo, texto sobre o fundo, destaque no tema claro, destaque no tema escuro]
